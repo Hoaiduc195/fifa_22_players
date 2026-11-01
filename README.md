@@ -74,6 +74,7 @@ fifa_22_players/
 ├── .gitignore
 ├── docs/
 │   ├── questions.md       # Candidate questions for team discussion
+│   └── handoff_3_1_3_2.md # Tasks for data collection and exploration
 ├── data/
 │   ├── raw/                 # players_22.csv (download locally; not committed)
 │   └── processed/           # Derived data files (not committed if large)
