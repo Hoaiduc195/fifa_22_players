@@ -8,19 +8,17 @@
 
 ## Project overview
 
-This project explores player ratings and profile data in FIFA 22 from the perspective of Career Mode players: scouting young prospects, choosing players for a play style, and building a squad within a wage budget. The dataset contains game-assigned ratings and profile information; it does not contain match outcomes. Findings describe FIFA/SoFIFA data and must not be presented as proof of real-world player performance or transfer value.
+This project explores player ratings and profile data in FIFA 22. The group is currently reviewing possible directions; the project scope and research questions have not been finalized. The dataset contains game-assigned ratings and profile information, not match outcomes, so findings will describe FIFA/SoFIFA data rather than real-world player performance or transfer value.
 
-## Team and question ownership
+## Team
 
-The table below is a proposed split for a three-person group. Replace the placeholders and confirm the questions with the team and instructor.
+Replace the placeholders after the team confirms its membership and responsibilities.
 
-| Member | Student ID | Name | Questions | Main responsibility |
-|---|---|---|---|---|
-| A | `[Student ID]` | `[Full name]` | Q1 (ML), Q4 | U21 prospect model; pressing profile analysis |
-| B | `[Student ID]` | `[Full name]` | Q2, Q3 | Club wage efficiency; positional versatility |
-| C | `[Student ID]` | `[Full name]` | Q5, Q6 | Goalkeeper profiles; reputation and wage analysis |
-
-Each member owns two questions and presents them. Every member should be able to explain the full project during Q&A.
+| Student ID | Name | Responsibilities |
+|---|---|---|
+| `[Student ID]` | `[Full name]` | `[Fill after the team agrees on responsibilities]` |
+| `[Student ID]` | `[Full name]` | `[Fill after the team agrees on responsibilities]` |
+| `[Student ID]` | `[Full name]` | `[Fill after the team agrees on responsibilities]` |
 
 ## Dataset
 
@@ -46,18 +44,7 @@ The current project copy is reported to contain only `players_22.csv`. Do not ma
 
 ## Research questions
 
-The following six questions are the current proposal. Confirm or revise them as a group after the initial data exploration and instructor approval. The full question bank and alternatives are in [`questions.md`](questions.md).
-
-| ID | Proposed question | Intended user | Depth criteria |
-|---|---|---|---|
-| Q1 (ML) | Among U21 players with similar age and `overall`, can a model identify players whose `potential` is unusually high relative to expectation? | Career Mode scout looking for hidden prospects | ML requirements in the project brief |
-| Q2 | Which clubs have stronger squads relative to their total `wage_eur`, after accounting for squad size and league? | Player starting a low-budget Career Mode save | D3, D4, D6 |
-| Q3 | Which players can cover several positions with little drop in position rating? | Player changing formation or choosing substitutes | D2, D3, D4, D5, D6 |
-| Q4 | Which player profiles best match a high-pressing style, within comparable positions and `overall` ratings? | Player selecting a tactical style | D3, D4, D6 |
-| Q5 | Which goalkeepers have stronger shot-stopping versus kicking profiles, among players of similar age and `overall`? | Player choosing a goalkeeper for a preferred build-up style | D3, D4, D5, D6 |
-| Q6 | Among comparable players, is higher `international_reputation` associated with a higher `wage_eur`? | Career Mode player weighing reputation against wage budget | D4, D5, D6 |
-
-The ML question will compare a trivial baseline and at least two models. Preprocessing and tuning will be performed within the training workflow; the held-out test set will be evaluated once. The group will justify its metric, analyze errors, and interpret the model as required by the project brief.
+The group has not finalized its research questions or ownership yet. This section will be completed after team discussion, initial data exploration, and instructor approval. The final project will meet the required question count and include at least one ML question.
 
 ## Related public analyses
 
@@ -66,7 +53,7 @@ The dataset is widely used. The group must add any other notebooks or analyses f
 - [FIFA 22 Data Analysis — GitHub](https://github.com/vikrampande7/FIFA22-DataAnalysis): covers player rankings, age and performance, nationalities, positions, club summaries, and value prediction.
 - [FIFA 22 analysis using SQL and Python — Kaggle](https://www.kaggle.com/code/mayuriawati/fifa-22-analysis-using-sql-and-python): another public analysis of the player dataset.
 
-This project focuses on Career Mode decisions and checks such as position flexibility, budget efficiency, tactical profile, and robustness. Cite any reused idea, code, or figure; do not reuse another analysis without attribution.
+The group will document how its finalized questions and methods differ from related public work. Cite any reused idea, code, or figure; do not reuse another analysis without attribution.
 
 ## Key findings
 
