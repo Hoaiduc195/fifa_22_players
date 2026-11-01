@@ -12,13 +12,13 @@ This project explores player ratings and profile data in FIFA 22. The group is c
 
 ## Team
 
-Replace the placeholders after the team confirms its membership and responsibilities.
+Responsibilities will be filled in after the group agrees on task ownership.
 
 | Student ID | Name | Responsibilities |
 |---|---|---|
-| `[Student ID]` | `[Full name]` | `[Fill after the team agrees on responsibilities]` |
-| `[Student ID]` | `[Full name]` | `[Fill after the team agrees on responsibilities]` |
-| `[Student ID]` | `[Full name]` | `[Fill after the team agrees on responsibilities]` |
+| 24120040 | Dương Hoài Đức | `[To be agreed]` |
+| 24120237 | Nguyễn Đình Tuấn | `[To be agreed]` |
+| 24120230 | Dương Danh Toàn | `[To be agreed]` |
 
 ## Dataset
 
@@ -32,7 +32,7 @@ Replace the placeholders after the team confirms its membership and responsibili
 | License | `[Verify the exact license and attribution requirements on the Kaggle page before submission.]` |
 | Instructor approval | `[Pending / Approved on YYYY-MM-DD]` |
 
-The current project copy is reported to contain only `players_22.csv`. Do not make cross-edition claims unless additional year files are obtained and documented. Record the download date, what one row represents, collection method, population, time coverage, and known limitations in the collection notebook.
+The Kaggle download can include files for multiple editions and female-player data. The current analysis file is `players_22.csv`; treat the other files as out of scope unless the group agrees to include them and documents the expanded time coverage. Do not make cross-edition claims just because additional files are present locally. Record the download date, what one row represents, collection method, population, time coverage, and known limitations in the collection notebook.
 
 ### Data considerations
 
@@ -73,8 +73,6 @@ fifa_22_players/
 ├── LLM_USAGE.md
 ├── .gitignore
 ├── docs/
-│   ├── questions.md       # Candidate questions for team discussion
-│   └── handoff_3_1_3_2.md # Tasks for data collection and exploration
 ├── data/
 │   ├── raw/                 # players_22.csv (download locally; not committed)
 │   └── processed/           # Derived data files (not committed if large)
@@ -92,12 +90,14 @@ fifa_22_players/
 
 Run these commands from the `fifa_22_players/` directory.
 
-1. Create and activate the Conda environment:
+1. Create the Conda environment if needed, then activate it:
 
    ```bash
    conda env create -f environment.yml
-   conda activate fifa_22_players
+   conda activate min_ds-env
    ```
+
+   If you already created `min_ds-env` for the course from the same environment file, skip the create command and activate the existing environment.
 
 2. Download `players_22.csv` from the [Kaggle dataset page](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset) and place it at:
 

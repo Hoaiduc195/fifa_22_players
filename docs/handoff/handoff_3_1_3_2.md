@@ -15,21 +15,11 @@ Nhóm chưa chốt câu hỏi. Vì vậy, phần khám phá hiện tại là bư
 | `data/raw/players_22.csv` | Tải file từ [trang Kaggle](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset). Giữ nguyên file gốc và không commit CSV lên Git. |
 | `notebooks/01_collection_exploration.ipynb` | Notebook cuối cùng chứa cả mục `3.1 Data collection` và `3.2 Data exploration`. Tạo thư mục `notebooks/` nếu repo chưa có. |
 | `src/utils.py` | Đã có `missing_summary(df)` và `check_data_shape(df, step_name)`. Tái sử dụng nếu phù hợp; không cần tạo thêm module chỉ để bọc một dòng pandas. |
-| `docs/handoff_3_1_3_2.md` | Handoff này; giữ lại để các thành viên theo cùng phạm vi và tiêu chí hoàn thành. |
+| `docs/handoff/handoff_3_1_3_2.md` | Handoff này; giữ lại để các thành viên theo cùng phạm vi và tiêu chí hoàn thành. |
 
-Để tránh xung đột khi hai người cùng làm, mỗi người có thể soạn nháp riêng trong `notebooks/drafts/` rồi ghép phần đã hoàn tất vào `01_collection_exploration.ipynb`. Notebook cuối là đầu ra chính; xóa các bản nháp trùng lặp trước khi nộp. Không sửa chung một notebook cùng lúc nếu chưa thống nhất cách phối hợp.
+Nếu soạn song song, dùng notebook nháp riêng trong `notebooks/drafts/` rồi ghép phần hoàn tất vào `01_collection_exploration.ipynb`. Notebook cuối là đầu ra chính; xóa các bản nháp trùng lặp trước khi nộp. Tránh cùng sửa một notebook một lúc nếu chưa thống nhất cách phối hợp.
 
-## Phân công đề xuất
-
-Điền tên thành viên sau khi nhóm thống nhất. Việc phụ trách 3.1 hoặc 3.2 không thay cho phần sở hữu câu hỏi nghiên cứu sau này.
-
-| Người phụ trách | Phạm vi | Đầu ra |
-|---|---|---|
-| Thành viên A: `[Tên]` | Mục 3.1 — nguồn gốc và bối cảnh dữ liệu | Nội dung Markdown có dẫn nguồn trong notebook; kiểm tra giấy phép và tình trạng duyệt dataset. |
-| Thành viên B: `[Tên]` | Mục 3.2 — kiểm tra và khám phá dữ liệu | Các cell pandas/NumPy, bảng tóm tắt, một số biểu đồ phù hợp và phần tổng kết 3–5 nhận xét. |
-| Thành viên C: `[Tên]` | Tích hợp và rà soát | Ghép notebook, kiểm tra đường dẫn và kết quả, chạy lại từ đầu, xác nhận CSV không bị sửa hoặc commit. |
-
-## Task A — Data collection (mục 3.1)
+## Task 1 — Data collection (mục 3.1)
 
 Trong notebook, tạo mục `3.1 Data collection` và trả lời các nội dung sau bằng Markdown ngắn gọn, có nguồn kiểm chứng:
 
@@ -44,7 +34,7 @@ Trong notebook, tạo mục `3.1 Data collection` và trả lời các nội dun
 
 **Tiêu chí hoàn thành:** các nhận định về tác giả, giấy phép, phạm vi và cách thu thập đều có nguồn; không có thông tin được đoán để lấp chỗ trống. Trong bản nháp có thể ghi `chưa xác minh` để theo dõi, nhưng chưa thể đánh dấu mục 3.1 là hoàn tất hoặc chốt dataset khi giấy phép/quyền sử dụng hay phê duyệt của giảng viên còn bỏ ngỏ. Nếu nguồn không công bố cách thu thập ban đầu, sau khi kiểm tra metadata hãy ghi rõ đây là giới hạn thông tin.
 
-## Task B — Data exploration (mục 3.2)
+## Task 2 — Data exploration (mục 3.2)
 
 Mở đúng file `data/raw/players_22.csv`, giữ nguyên dữ liệu gốc và tổ chức notebook theo các tiểu mục dưới đây. Khảo sát sâu các cột có khả năng liên quan đến câu hỏi sau này; tóm tắt phần còn lại, không tạo một biểu đồ cho từng cột.
 
@@ -93,7 +83,7 @@ Các điểm dưới đây là giả thuyết cần kiểm tra trên CSV thật,
 
 ## Module và hàm nên dùng
 
-Không cần thư viện mới; `environment.yml` đã có pandas, NumPy, Matplotlib và seaborn. Dùng pandas làm chính, NumPy cho phép tính cần thiết, và Matplotlib/seaborn cho biểu đồ được chọn.
+File cấu hình trong repo tên là `environment.yml`; trường `name: min_ds-env` bên trong đặt tên môi trường Conda. Đây là môi trường đã dùng cho bài lab, có pandas, NumPy, Matplotlib và seaborn. Dùng pandas làm chính, NumPy cho phép tính cần thiết, và Matplotlib/seaborn cho biểu đồ được chọn. Không thêm thư viện mới nếu chưa có nhu cầu cụ thể và chưa cập nhật file môi trường chung.
 
 | Mục đích | Hàm/API phù hợp |
 |---|---|
@@ -108,8 +98,21 @@ Chỉ thêm hàm vào `src/utils.py` nếu cùng một thao tác được dùng 
 
 ## Quy ước chạy và kiểm tra
 
-1. Tải CSV vào `data/raw/players_22.csv`; không đổi tên hoặc sửa file gốc.
-2. Khởi động JupyterLab từ repo như README hướng dẫn. Current working directory của kernel có thể là thư mục gốc hoặc `notebooks/`, nên xác định root trước khi đọc CSV hay import `src.utils`:
+1. Kích hoạt môi trường chung:
+
+   ```bash
+   conda activate min_ds-env
+   ```
+
+   Nếu máy chưa có môi trường này, tạo từ `environment.yml` trong repo rồi kích hoạt:
+
+   ```bash
+   conda env create -f environment.yml
+   conda activate min_ds-env
+   ```
+
+2. Tải CSV vào `data/raw/players_22.csv`; không đổi tên hoặc sửa file gốc.
+3. Khởi động JupyterLab từ repo như README hướng dẫn. Current working directory của kernel có thể là thư mục gốc hoặc `notebooks/`, nên xác định root trước khi đọc CSV hay import `src.utils`:
 
    ```python
    from pathlib import Path
@@ -137,16 +140,16 @@ Chỉ thêm hàm vào `src/utils.py` nếu cùng một thao tác được dùng 
    ```
 
    Sau đó đọc bằng `pd.read_csv(DATA_PATH)` và import helper bằng `from src.utils import missing_summary, check_data_shape`. Đoạn tìm root dùng được từ notebook chính lẫn notebook nháp trong `notebooks/drafts/`. Không ghi đường dẫn máy cá nhân.
-3. Chạy các cell theo thứ tự, rồi chọn **Restart Kernel and Run All** để kiểm tra notebook từ trạng thái sạch.
-4. Nếu có thao tác lọc, gộp, bỏ dòng hoặc đổi kiểu làm thay đổi dữ liệu, báo cáo số dòng trước/sau và lý do. Ưu tiên tạo DataFrame mới thay vì ghi đè file raw.
-5. Trước khi commit, kiểm tra `git status` để chắc chắn CSV không được đưa vào Git. Chỉ commit notebook, mã nguồn hoặc tài liệu cần thiết.
+4. Chạy các cell theo thứ tự, rồi chọn **Restart Kernel and Run All** để kiểm tra notebook từ trạng thái sạch.
+5. Nếu có thao tác lọc, gộp, bỏ dòng hoặc đổi kiểu làm thay đổi dữ liệu, báo cáo số dòng trước/sau và lý do. Ưu tiên tạo DataFrame mới thay vì ghi đè file raw.
+6. Trước khi commit, kiểm tra `git status` để chắc chắn CSV không được đưa vào Git. Chỉ commit notebook, mã nguồn hoặc tài liệu cần thiết.
 
 ## Checklist bàn giao
 
-- [ ] Thành viên A hoàn tất nội dung 3.1 và kiểm tra các nguồn/giấy phép.
+- [ ] Nội dung 3.1 hoàn tất, nguồn và giấy phép đã được kiểm tra.
 - [ ] Nhóm xác nhận với giảng viên việc dataset có đáp ứng yêu cầu môn học.
-- [ ] Thành viên B hoàn tất các kiểm tra 3.2 và viết 3–5 nhận xét.
-- [ ] Thành viên C ghép các phần vào `notebooks/01_collection_exploration.ipynb`.
+- [ ] Các kiểm tra 3.2 hoàn tất và có 3–5 nhận xét chính.
+- [ ] Mục 3.1 và 3.2 được ghép vào `notebooks/01_collection_exploration.ipynb`.
 - [ ] Notebook chạy lại từ đầu không cần đường dẫn riêng trên máy một thành viên.
 - [ ] CSV gốc vẫn nằm local trong `data/raw/` và không bị commit.
 - [ ] Sau khi chốt câu hỏi, nhóm bổ sung khám phá cho các cột liên quan và cập nhật README theo yêu cầu nộp bài.
