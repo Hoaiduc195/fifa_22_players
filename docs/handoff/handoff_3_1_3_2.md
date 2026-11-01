@@ -147,7 +147,7 @@ Chỉ thêm hàm vào `src/utils.py` nếu cùng một thao tác được dùng 
 ## Checklist bàn giao
 
 - [ ] Nội dung 3.1 hoàn tất, nguồn và giấy phép đã được kiểm tra.
-- [ ] Nhóm xác nhận với giảng viên việc dataset có đáp ứng yêu cầu môn học.
+- [x] Nhóm xác nhận với giảng viên việc dataset có đáp ứng yêu cầu môn học.
 - [ ] Các kiểm tra 3.2 hoàn tất và có 3–5 nhận xét chính.
 - [ ] Mục 3.1 và 3.2 được ghép vào `notebooks/01_collection_exploration.ipynb`.
 - [ ] Notebook chạy lại từ đầu không cần đường dẫn riêng trên máy một thành viên.
