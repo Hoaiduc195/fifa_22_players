@@ -1,0 +1,29 @@
+# LLM Usage Log (Nhật ký sử dụng công cụ AI / LLM)
+
+> **Môn học:** CSC17104 – Programming for Data Science
+>
+> **Quy định:** Ghi nhận mọi lần sử dụng các công cụ AI (ChatGPT, Claude, Gemini, Copilot...) theo đúng yêu cầu liêm chính học thuật tại Mục 6 của đề cương đồ án.
+
+---
+
+## Bảng tổng hợp các lần sử dụng LLM
+
+| Ngày / Thời điểm | Thành viên | Công cụ LLM | Nội dung câu hỏi / Prompt | Cách sử dụng / Thay đổi câu trả lời | Mục đích |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-10-21 | Cả nhóm | Antigravity (Gemini) | "nói cho tôi biết tôi cần làm gì @docs/CSC17104_2026_Final_Project.pdf" & "bạn cấu trúc thư mục ở với project name là fifa_22_players" | Tự động phân tích đề bài, tạo khung thư mục chuẩn và các template ban đầu theo rubric môn học. Nhóm tự điền thông tin và thực hiện phân tích dữ liệu. | Khởi tạo cấu trúc dự án & nắm rõ yêu cầu đồ án |
+| 2026-11-01 | `[Tên thành viên]` | ChatGPT | "Gợi ý câu hỏi theo hướng người chơi FIFA/Career Mode và soạn README cho project." | Dùng nội dung làm bản nháp câu hỏi và README; nhóm cần xác nhận phân công, kiểm tra giấy phép/nguồn, đối chiếu cột với CSV, tự chạy phân tích và thay các placeholder bằng kết quả của nhóm. | Brainstorm câu hỏi và soạn tài liệu dự án |
+| *[Ngày tiếp theo]* | *[Tên bạn]* | *[VD: Claude 3.5]* | *[VD: Giải thích lỗi `SettingWithCopyWarning` trong pandas]* | *[VD: Đọc hiểu và sửa code bằng `.loc` thay vì gán trực tiếp]* | *[Gia sư giải thích lỗi]* |
+
+---
+
+## Hướng dẫn cập nhật nhật ký cho các thành viên
+
+Mỗi khi bạn hỏi LLM về:
+1. **Giải thích khái niệm** (vd: Permutation Importance vs Feature Importance, Bootstrap Confidence Interval).
+2. **Giải thích thông báo lỗi hoặc warning** (vd: lỗi hội tụ của mô hình, shape mismatch).
+3. **Cú pháp hàm thư viện** (vd: cách viết ColumnTransformer trong scikit-learn).
+
+Hãy thêm một dòng vào bảng trên với:
+- **Công cụ:** Tên công cụ bạn đã hỏi.
+- **Prompt:** Nội dung bạn đã hỏi.
+- **Cách sử dụng:** Tóm tắt bạn đã áp dụng câu trả lời đó như thế nào vào code hoặc hiểu bài ra sao.
