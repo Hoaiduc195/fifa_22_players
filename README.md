@@ -69,10 +69,11 @@ Complete this section only after the group reruns the analysis and verifies the 
 ```text
 fifa_22_players/
 ├── README.md
-├── questions.md
 ├── environment.yml
-├── LLM_USAGE.md
 ├── .gitignore
+├── docs/
+│   ├── questions.md       # Candidate questions for team discussion
+│   └── LLM_USAGE.md      # Log of AI tool use
 ├── data/
 │   ├── raw/                 # players_22.csv (download locally; not committed)
 │   └── processed/           # Derived data files (not committed if large)
@@ -121,4 +122,4 @@ Run these commands from the `fifa_22_players/` directory.
 
 The group presentation is 15 minutes, followed by 10 minutes of Q&A. Every member presents their own questions and should be prepared to explain any part of the project.
 
-LLM tools may be used as tutors for concepts, errors, or library functions. Record significant use in [`LLM_USAGE.md`](LLM_USAGE.md): tool, prompt or task, and how the response was checked or adapted. The group must understand and be able to explain every submitted analysis and code section.
+LLM tools may be used as tutors for concepts, errors, or library functions. Record significant use in [`docs/LLM_USAGE.md`](docs/LLM_USAGE.md): tool, prompt or task, and how the response was checked or adapted. The group must understand and be able to explain every submitted analysis and code section.
