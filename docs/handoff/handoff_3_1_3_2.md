@@ -4,20 +4,21 @@
 
 ## Mục tiêu
 
-Hoàn thành notebook có thể chạy lại, giải thích được nguồn gốc dữ liệu, mô tả chất lượng dữ liệu và đưa ra các nhận xét ban đầu để nhóm chọn câu hỏi nghiên cứu.
+Hoàn thành các notebook cho mục 3.1 và 3.2 có thể chạy lại, giải thích được nguồn gốc dữ liệu, mô tả chất lượng dữ liệu và đưa ra các nhận xét ban đầu.
 
-Nhóm chưa chốt câu hỏi. Vì vậy, phần khám phá hiện tại là bước khảo sát ban đầu. Sau khi chọn câu hỏi, bổ sung phân tích sâu cho các cột liên quan. Không trình bày nhận xét ban đầu như câu trả lời cuối cùng.
+Nhóm đã xác định câu hỏi nghiên cứu cho từng thành viên. Phần khám phá là khảo sát ban đầu; mỗi thành viên sẽ bổ sung phân tích sâu cho các cột liên quan đến câu hỏi được giao. Không trình bày nhận xét ban đầu như câu trả lời cuối cùng.
 
 ## File và đầu ra
 
 | File hoặc thư mục | Việc cần làm |
 |---|---|
 | `data/raw/players_22.csv` | Tải file từ [trang Kaggle](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset). Giữ nguyên file gốc và không commit CSV lên Git. |
-| `notebooks/01_collection_exploration.ipynb` | Notebook cuối cùng chứa cả mục `3.1 Data collection` và `3.2 Data exploration`. Tạo thư mục `notebooks/` nếu repo chưa có. |
+| `notebooks/001_data_collection.ipynb` | Nội dung mục `3.1 Data collection`. |
+| `notebooks/002_data_exploration.ipynb` | Nội dung mục `3.2 Data exploration`. |
 | `src/utils.py` | Đã có `missing_summary(df)` và `check_data_shape(df, step_name)`. Tái sử dụng nếu phù hợp; không cần tạo thêm module chỉ để bọc một dòng pandas. |
 | `docs/handoff/handoff_3_1_3_2.md` | Handoff này; giữ lại để các thành viên theo cùng phạm vi và tiêu chí hoàn thành. |
 
-Nếu soạn song song, dùng notebook nháp riêng trong `notebooks/drafts/` rồi ghép phần hoàn tất vào `01_collection_exploration.ipynb`. Notebook cuối là đầu ra chính; xóa các bản nháp trùng lặp trước khi nộp. Tránh cùng sửa một notebook một lúc nếu chưa thống nhất cách phối hợp.
+Nếu soạn song song, dùng notebook nháp riêng trong `notebooks/drafts/` rồi ghép phần 3.2 hoàn tất vào `002_data_exploration.ipynb`. Mục 3.1 nằm trong `001_data_collection.ipynb`. Xóa các bản nháp trùng lặp trước khi nộp và tránh cùng sửa một notebook nếu chưa thống nhất cách phối hợp.
 
 ## Task 1 — Data collection (mục 3.1)
 
@@ -149,7 +150,7 @@ Chỉ thêm hàm vào `src/utils.py` nếu cùng một thao tác được dùng 
 - [ ] Nội dung 3.1 hoàn tất, nguồn và giấy phép đã được kiểm tra.
 - [x] Nhóm xác nhận với giảng viên việc dataset có đáp ứng yêu cầu môn học.
 - [ ] Các kiểm tra 3.2 hoàn tất và có 3–5 nhận xét chính.
-- [ ] Mục 3.1 và 3.2 được ghép vào `notebooks/01_collection_exploration.ipynb`.
+- [ ] Mục 3.1 nằm trong `notebooks/001_data_collection.ipynb` và mục 3.2 nằm trong `notebooks/002_data_exploration.ipynb`.
 - [ ] Notebook chạy lại từ đầu không cần đường dẫn riêng trên máy một thành viên.
 - [ ] CSV gốc vẫn nằm local trong `data/raw/` và không bị commit.
-- [ ] Sau khi chốt câu hỏi, nhóm bổ sung khám phá cho các cột liên quan và cập nhật README theo yêu cầu nộp bài.
+- [ ] Theo các câu hỏi đã chốt, nhóm bổ sung phân tích cho các cột liên quan và cập nhật README theo yêu cầu nộp bài.

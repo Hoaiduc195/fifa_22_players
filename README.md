@@ -81,9 +81,7 @@ fifa_22_players/
 │   └── utils.py                        # Logging, table validation, and summary helpers
 ├── notebooks/
 │   ├── 001_data_collection.ipynb       # Data provenance, collection, and storage verification
-│   ├── 01_collection_exploration.ipynb # Exploratory data analysis (EDA) and quality audit
-│   ├── 02_analysis.ipynb               # Statistical analyses for questions 2, 3, 4, 6, and 7
-│   └── 03_ml_question.ipynb            # End-to-end ML pipeline for question 1
+│   └── 002_data_exploration.ipynb      # Exploratory data analysis (EDA) and quality audit
 └── slides.pdf                          # Presentation slides (added for final submission)
 ```
 
@@ -91,7 +89,7 @@ fifa_22_players/
 
 ## Reproducing the Pipeline
 
-Follow these steps from the `fifa_22_players/` directory to reproduce all analyses from scratch:
+Follow these steps from the `fifa_22_players/` directory to reproduce the current data preparation notebooks:
 
 ### 1. Set Up the Environment
 Create and activate the course Conda environment:
@@ -113,11 +111,11 @@ Launch JupyterLab:
 ```bash
 jupyter lab
 ```
-Execute the notebooks in logical sequence:
+Execute the notebooks in order:
 1. **Data Collection & Provenance:** `notebooks/001_data_collection.ipynb` (verifies file integrity, source licenses, and download state).
-2. **Data Exploration (EDA):** `notebooks/01_collection_exploration.ipynb` (examines distributions, missing values, wage floors, and initial correlations).
-3. **Statistical & Question Analysis:** `notebooks/02_analysis.ipynb` (implements the preprocessing, plotting, and statistical tests for questions 2, 3, 4, 6, and 7).
-4. **Machine Learning Model:** `notebooks/03_ml_question.ipynb` (executes the stratified CV pipeline, baseline comparison, and feature importance analysis for question 1).
+2. **Data Exploration (EDA):** `notebooks/002_data_exploration.ipynb` (examines distributions, missing values, wage floors, and initial relationships).
+
+The question-specific statistical and machine learning analyses will be added in a later revision.
 
 ---
 
