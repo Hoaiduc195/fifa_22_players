@@ -59,6 +59,8 @@ By diving into the data behind Career Mode, we aim to answer practical questions
 * **Focus:** Combine external nationality-to-league data to assess whether foreign recruits face systemic wage differences compared to equivalent domestic players in the same league.
 * **Lead:** Dương Danh Toàn (Thành viên C)
 
+Implementation tasks and acceptance criteria are in [`docs/handoff/handoff_question_implementation.md`](docs/handoff/handoff_question_implementation.md).
+
 ---
 
 ## Project Structure

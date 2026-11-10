@@ -10,7 +10,20 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 
 **D1** kết hợp dữ liệu · **D2** reshape/thời gian · **D3** tạo biến mới · **D4** kiểm soát yếu tố gây nhiễu · **D5** định lượng bất định · **D6** kiểm tra độ bền.
 
-## Sáu câu phù hợp nhất để nhóm cân nhắc
+## Phân công đã chốt
+
+| Câu hỏi | Thành viên |
+|---|---|
+| U21 potential cao hơn mức kỳ vọng (ML) | Dương Hoài Đức |
+| Chất lượng đội hình so với quỹ lương CLB | Nguyễn Đình Tuấn |
+| Độ đa năng vị trí | Nguyễn Đình Tuấn |
+| Hồ sơ pressing | Dương Hoài Đức |
+| Reputation quốc tế và lương | Dương Danh Toàn |
+| Lương nội/ngoại trong cùng giải | Dương Danh Toàn |
+
+Các mô tả bên dưới là phương án tham khảo; câu hỏi thủ môn và các câu chưa giao vẫn là dự phòng. Tiêu chí triển khai nằm trong [`handoff/handoff_question_implementation.md`](handoff/handoff_question_implementation.md).
+
+## Mô tả các câu hỏi và phương án
 
 ### 1. ML — Có thể tìm cầu thủ U21 có potential cao hơn mức kỳ vọng không?
 
@@ -18,10 +31,10 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 - **Câu hỏi:** Trong các cầu thủ U21 cùng tuổi và `overall`, có thể sàng lọc người có `potential` cao bất thường từ kỹ năng và hồ sơ hiện tại không?
 - **Target:** Chỉ trong nhóm U21, dùng train để ước lượng `potential` theo tuổi và `overall`; phần chênh giữa giá trị thực tế và dự kiến là residual. Gán nhóm cao bất thường theo ngưỡng residual xác định trên train rồi áp dụng cho test. Vì giá trị có thể trùng nhau, báo tỷ lệ dương thực tế.
 - **Đặc trưng và rò rỉ:** Có thể dùng tuổi, `overall`, vị trí, kỹ năng và `league_name`. Loại `potential`, biến suy ra từ nó, giá trị/lương, ID, tên, URL và các cột đại diện trực tiếp cho độ nổi tiếng.
-- **Thiết kế:** Xác nhận `sofifa_id` duy nhất rồi chia train/test phân tầng, có shuffle vì file được sắp theo `overall`. Dùng `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` cho CV. So sánh `DummyClassifier`, baseline chỉ dùng tuổi và `overall`, cùng ít nhất hai mô hình như Logistic Regression và Random Forest. Đưa điền thiếu, chuẩn hóa và mã hóa category vào `Pipeline`/`ColumnTransformer`. Trong mỗi fold chỉ dùng phần train của fold để tạo residual/nhãn và tinh chỉnh; đánh giá test một lần.
+- **Thiết kế:** Xác nhận `sofifa_id` duy nhất; chia development/test 80/20 có shuffle trước khi tạo nhãn. Trong development dùng 5-fold `KFold`; mỗi fold chỉ fit mô hình `potential ~ age + overall` và ngưỡng residual trên phần train, rồi áp dụng cho validation. Không phân tầng bằng nhãn được tạo từ toàn bộ dữ liệu. So sánh `DummyClassifier`, baseline chỉ dùng tuổi và `overall`, cùng Logistic Regression và Random Forest. Đưa điền thiếu, chuẩn hóa và mã hóa category vào `Pipeline`/`ColumnTransformer`; đánh giá test một lần.
 - **Đánh giá:** Dùng Average Precision (PR-AUC) vì nhóm “cao bất thường” ít hơn nhiều. Phân tích dự đoán sai theo tuổi/vị trí và diễn giải bằng permutation importance.
 - **Tiêu chí:** ML.
-- **Phụ trách:** `[Thành viên]`
+- **Phụ trách:** Dương Hoài Đức
 
 ### 2. Câu lạc bộ nào có đội hình tốt so với quỹ lương?
 
@@ -29,7 +42,7 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 - **Câu hỏi:** Sau khi xét quy mô đội hình và giải đấu, câu lạc bộ nào có chất lượng đội hình cao so với tổng `wage_eur`?
 - **Cách làm:** Tạo thước đo chất lượng đội hình rồi tổng hợp lên `club_name`; so sánh lương dự kiến theo chất lượng, quy mô và `league_name`. Kiểm tra thứ hạng khi đo chất lượng bằng đội hình chính (ví dụ top 11) và toàn bộ cầu thủ. Làm phân tích chính ở các giải ít lương sàn, rồi kiểm tra lại trên toàn bộ dữ liệu.
 - **Tiêu chí:** D3, D4, D6.
-- **Phụ trách:** `[Thành viên]`
+- **Phụ trách:** Nguyễn Đình Tuấn
 
 ### 3. Cầu thủ nào đa năng mà rating không giảm nhiều khi đổi vị trí?
 
@@ -37,7 +50,7 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 - **Câu hỏi:** Vị trí được liệt kê của cầu thủ có khớp với vị trí có rating cao nhất không, và ai có rating gần mức cao nhất ở nhiều vị trí?
 - **Cách làm:** Chuyển rating theo vị trí sang dạng dài; tạo `best_position` và số vị trí có rating cách không quá 2 điểm so với mức cao nhất. So sánh theo tuổi và `overall`, báo khoảng tin cậy; thử ngưỡng 1, 2 và 3 điểm. Kiểm tra cách parse các giá trị dạng chuỗi như `89+3` và giá trị lỗi trước khi dùng.
 - **Tiêu chí:** D2, D3, D4, D5, D6.
-- **Phụ trách:** `[Thành viên]`
+- **Phụ trách:** Nguyễn Đình Tuấn
 
 ### 4. Hồ sơ cầu thủ nào hợp với lối chơi pressing cao?
 
@@ -46,7 +59,7 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 - **Cách làm:** Tạo chỉ số pressing từ các cột như `power_stamina`, `mentality_aggression`, `movement_acceleration` và `movement_sprint_speed`; so sánh trong nhóm tuổi/vị trí/`overall` tương đồng. Thử nhiều cách đặt trọng số để xem thứ hạng có ổn định không.
 - **Tiêu chí:** D3, D4, D6.
 - **Lưu ý:** Kết quả cho biết hồ sơ rating phù hợp với pressing, không chứng minh cầu thủ đó giúp thắng trận.
-- **Phụ trách:** `[Thành viên]`
+- **Phụ trách:** Dương Hoài Đức
 
 ### 5. Thủ môn nào thiên về cản phá, thủ môn nào thiên về phát bóng?
 
@@ -54,7 +67,7 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 - **Câu hỏi:** Trong nhóm thủ môn có tuổi và `overall` tương đương, hồ sơ cản phá (`goalkeeping_diving`, `goalkeeping_reflexes`, `goalkeeping_handling`, `goalkeeping_positioning`) khác hồ sơ phát bóng (`goalkeeping_kicking`) thế nào?
 - **Cách làm:** Tạo hai thước đo từ rating thủ môn, so sánh chênh lệch và khoảng tin cậy; thử lại với các cách gộp chỉ số khác nhau. Phân tích thủ môn riêng vì một số rating cầu thủ sân bị thiếu theo cấu trúc dữ liệu.
 - **Tiêu chí:** D3, D4, D5, D6.
-- **Phụ trách:** `[Thành viên]`
+- **Dự phòng:** Chưa phân công
 
 ### 6. Có đáng trả thêm lương cho cầu thủ có danh tiếng quốc tế cao không?
 
@@ -62,16 +75,16 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 - **Câu hỏi:** Với cầu thủ cùng tuổi, vị trí, giải đấu và `overall`, mức `wage_eur` của nhóm `international_reputation` cao hơn có khác biệt không?
 - **Cách làm:** So sánh trong các nhóm `overall` tương đồng, đồng thời xét tuổi, vị trí và giải đấu; gộp mức reputation 3–5 nếu số cầu thủ quá ít. Kiểm tra lương sàn €500, báo khoảng tin cậy và xem kết luận có đổi khi thay cách kiểm soát `overall` hoặc lọc các giải có nhiều lương sàn không.
 - **Tiêu chí:** D4, D5, D6.
-- **Phụ trách:** `[Thành viên]`
+- **Phụ trách:** Dương Danh Toàn
 
-## Bốn câu dự phòng
+## Các câu khác
 
-### 7. Trong cùng giải, cầu thủ ngoại có mức lương khác cầu thủ nội tương đương không?
+### 7. [Đã chọn] Trong cùng giải, cầu thủ ngoại có mức lương khác cầu thủ nội tương đương không?
 
 - **Người dùng:** Người chơi Career Mode cân nhắc tuyển cầu thủ trong nước hay từ nước ngoài.
 - **Cách làm:** Tạo bảng ánh xạ `league_name` sang quốc gia từ nguồn có thể trích dẫn; ghép và tạo biến “nội/ngoại” từ `nationality_name`. So sánh lương giữa cầu thủ cùng tuổi, vị trí và `overall` trong từng giải. Báo số dòng trước/sau ghép, khóa không khớp và khoảng tin cậy; kiểm tra ảnh hưởng của mức lương sàn.
 - **Tiêu chí:** D1, D3, D4, D5, D6.
-- **Phụ trách:** `[Thành viên]`
+- **Phụ trách:** Dương Danh Toàn
 
 ### 8. Đội nào có đủ cầu thủ dự bị cho sơ đồ 4-3-3?
 
@@ -95,15 +108,9 @@ Danh sách có 10 lựa chọn, tập trung vào người chơi Career Mode, ng�
 - **Nguồn bổ sung:** [World Bank — Population, total](https://data.worldbank.org/indicator/SP.POP.TOTL).
 - **Phụ trách:** `[Thành viên]`
 
-## Gợi ý phân công cho nhóm 3 người
+## Ghi chú lựa chọn
 
-Một bộ 6 câu cân bằng là **1, 2, 3, 4, 5, 6**:
-
-- **Thành viên A:** câu 1 (ML) và câu 4 (pressing).
-- **Thành viên B:** câu 2 (ngân sách CLB) và câu 3 (đa năng vị trí).
-- **Thành viên C:** câu 5 (thủ môn) và câu 6 (danh tiếng/lương).
-
-Bộ này có một câu ML; các câu phân tích bao phủ D2–D6. Nếu nhóm muốn tránh hai câu liên quan đến lương/chi phí, có thể thay câu 6 bằng câu 8. Câu 7 hoặc 10 cần thêm bước ghép dữ liệu; chỉ chọn nếu nhóm có thời gian.
+Câu thủ môn và các câu 8–10 chưa được phân công. Handoff triển khai ghi tiêu chí nghiệm thu cho sáu câu đã chốt.
 
 ## Lưu ý dữ liệu và nguồn
 
