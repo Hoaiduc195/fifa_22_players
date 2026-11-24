@@ -30,6 +30,10 @@ def load_players(path) -> pd.DataFrame:
     return pd.read_csv(path, low_memory=False)
 
 
+def primary_position(positions: pd.Series) -> pd.Series:
+    return positions.str.split(",").str[0]
+
+
 def parse_position_rating(series: pd.Series) -> pd.DataFrame:
     """Split position ratings such as '89+3' / '50-2' into base, modifier and total.
     """

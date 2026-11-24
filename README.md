@@ -9,7 +9,7 @@
 
 This repository contains our end-to-end data science project analyzing player ratings, financial indicators, and skill profiles in **FIFA 22** (EA Sports). 
 
-By diving into the data behind Career Mode, we aim to answer practical questions for football gamers and tactical managers: how to unearth high-potential wonderkids before their breakout, build wage-efficient squads, identify truly versatile utility players, and understand the real financial impact of international reputation and foreign player recruitment.
+The project covers six research questions in FIFA 22 Career Mode. We look at U21 player potential, club wage budgets, positional versatility, pressing, and how wages vary by international reputation and domestic or foreign player status.
 
 ---
 
@@ -17,9 +17,9 @@ By diving into the data behind Career Mode, we aim to answer practical questions
 
 | Student ID | Full Name | Member | Assigned Questions |
 |:---:|---|:---:|---|
-| **24120040** | **Dương Hoài Đức** | Thành viên A | **Question 1 (ML):** Predicting high-potential U21 wonderkids<br>**Question 4:** Profiling players for high-intensity pressing tactics |
-| **24120237** | **Nguyễn Đình Tuấn** | Thành viên B | **Question 2:** Squad quality vs. wage bill efficiency<br>**Question 3:** Positional versatility across tactical roles |
-| **24120230** | **Dương Danh Toàn** | Thành viên C | **Question 6:** International reputation and wage premiums<br>**Question 7:** Domestic vs. foreign player wage disparities |
+| **24120040** | **Dương Hoài Đức** | Thành viên A | Predicting high-potential U21 wonderkids<br>Profiling players for high-intensity pressing tactics |
+| **24120237** | **Nguyễn Đình Tuấn** | Thành viên B | Squad quality vs. wage bill efficiency<br>Positional versatility across tactical roles |
+| **24120230** | **Dương Danh Toàn** | Thành viên C | Domestic vs. foreign player wages<br>International reputation and wages |
 
 ---
 
@@ -35,27 +35,27 @@ By diving into the data behind Career Mode, we aim to answer practical questions
 
 ## Research Questions
 
-### Question 1 (Machine Learning) — Scouting U21 Hidden Gems
+### Scouting U21 Hidden Gems
 * **Focus:** Build a leakage-free classification pipeline to predict which U21 players possess exceptionally high future potential relative to their current age and baseline overall rating.
 * **Lead:** Dương Hoài Đức (Thành viên A)
 
-### Question 2 — Squad Quality vs. Wage Efficiency
+### Squad Quality vs. Wage Efficiency
 * **Focus:** Aggregate composite team quality metrics against total wage expenditures to discover which clubs punch well above their financial weight in Career Mode.
 * **Lead:** Nguyễn Đình Tuấn (Thành viên B)
 
-### Question 3 — Positional Versatility and Rating Drop-offs
+### Positional Versatility and Rating Drop-offs
 * **Focus:** Reshape multi-position ratings to measure how comfortably players can adapt to secondary tactical roles without suffering significant performance penalties.
 * **Lead:** Nguyễn Đình Tuấn (Thành viên B)
 
-### Question 4 — Optimal Profiles for High-Intensity Pressing
+### Optimal Profiles for High-Intensity Pressing
 * **Focus:** Construct a composite pressing index (stamina, aggression, sprint speed, acceleration) to pinpoint players best equipped to sustain high-tempo pressure across different positions.
 * **Lead:** Dương Hoài Đức (Thành viên A)
 
-### Question 6 — The Cost of International Reputation
+### The Cost of International Reputation
 * **Focus:** Investigate whether higher international reputation tiers command an unjustified wage premium once we control for player age, position, league level, and actual in-game ability.
 * **Lead:** Dương Danh Toàn (Thành viên C)
 
-### Question 7 — Domestic vs. Foreign Player Wage Dynamics
+### Domestic vs. Foreign Player Wage Dynamics
 * **Focus:** Combine external nationality-to-league data to assess whether foreign recruits face systemic wage differences compared to equivalent domestic players in the same league.
 * **Lead:** Dương Danh Toàn (Thành viên C)
 
@@ -73,7 +73,7 @@ fifa_22_players/
 ├── .gitignore                          # Excludes raw data and temporary build files
 ├── docs/
 │   ├── CSC17104_2026_Final_Project.pdf # Course syllabus and deliverable guidelines
-│   ├── questions.md                    # Detailed research question notes
+│   ├── questions.md                    # Research question notes, including initial proposals
 │   └── handoff/                        # Internal team handoffs and checklists
 ├── data/
 │   ├── raw/                            # players_22.csv (downloaded locally, not committed)
@@ -123,5 +123,5 @@ The question-specific statistical and machine learning analyses will be added in
 
 ## Academic Integrity & LLM Usage
 
-* All generative AI tools (ChatGPT, Claude, Gemini) used during this project serve exclusively as pedagogical tutors for understanding technical concepts, debugging error messages, and reviewing documentation.
+* The team used AI tools to discuss technical concepts, review and draft documentation, and help write and refine notebook code.
 * Major AI prompts and their adaptations are systematically logged in [`LLM_USAGE.md`](LLM_USAGE.md) in accordance with the course's academic integrity policy.
