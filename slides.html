@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>FIFA 22 · Đọc chỉ số trước khi chốt đội</title>
+<style>
+@page{size:13.333in 7.5in;margin:0}
+*{box-sizing:border-box}
+html{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;font:26px/1.25 "Segoe UI",sans-serif;color:#122923;background:#e6ebdc}
+section{width:1280px;height:720px;padding:62px 82px;position:relative;break-after:page;overflow:hidden;background:#f4f2e7}
+section:last-child{break-after:auto}
+.dark{background:#12392f;color:#f4f2e7}
+.green{background:#e1e9d1}
+header,footer{font-size:18px;font-weight:650;letter-spacing:.06em}
+header{border-bottom:1px solid currentColor;padding-bottom:14px}
+footer{position:absolute;bottom:38px;left:82px;right:82px;display:flex;justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:92px;line-height:1.02;letter-spacing:-.065em;margin:56px 0 26px}
+h2{font-size:61px;line-height:1.06;letter-spacing:-.045em;margin:34px 0 28px;max-width:1120px}
+p{max-width:950px}
+.metrics{display:flex;gap:56px;margin:30px 0 24px}
+.metric{flex:1;border-top:2px solid currentColor;padding-top:12px}
+strong{display:block;font-size:91px;letter-spacing:-.065em;line-height:1.14}
+small{display:block;font-size:19px;margin-top:14px}
+.lime{color:#dff68b}
+.pitch{position:absolute;right:-32px;top:130px;width:430px;height:430px;border:2px solid #83a595;border-radius:50%;opacity:.38}
+.pitch:after{content:"";position:absolute;top:-95px;bottom:-95px;left:50%;border-left:2px solid #83a595}
+.quote{margin-top:24px;padding-left:15px;border-left:4px solid #82a34d;font-size:23px}
+.track{width:100%;height:20px;background:#b9c7ad;margin:23px 0;border-radius:10px}
+.track i{display:block;background:#32644a;height:100%;border-radius:10px}
+details{margin:12px 0}
+</style>
+<section class="dark">
+<header>CSC17104 · PROGRAMMING FOR DATA SCIENCE</header>
+<div class="pitch"></div>
+<h1>Đọc chỉ số<br><span class="lime">trước khi chốt đội.</span></h1>
+<p>Sáu câu hỏi từ FIFA 22 Career Mode</p>
+<footer><span>Dương Hoài Đức · Nguyễn Đình Tuấn · Dương Danh Toàn</span><span>FIFA 22</span></footer>
+</section>
+<section>
+<header>DỮ LIỆU</header>
+<h2>Một dòng, một cầu thủ</h2>
+<div class="metrics"><div class="metric"><strong>19.239</strong>cầu thủ</div><div class="metric"><strong>110</strong>thuộc tính</div></div>
+<p>Chỉ số, vị trí và lương trong game. Mỗi câu hỏi lọc dữ liệu theo mục đích riêng.</p>
+<footer><span>SoFIFA · Bộ dữ liệu do Stefano Leone đăng trên Kaggle</span><span>02</span></footer>
+</section>
+<section class="green">
+<header>SCOUTING · HOÀI ĐỨC</header>
+<h2>Thêm kỹ năng, lọc U21 tốt hơn một chút</h2>
+<div class="metrics"><div class="metric"><strong>0,124</strong>Tuổi + overall</div><div class="metric"><strong>0,130</strong>Thêm kỹ năng</div></div>
+<p>Trong 20 ứng viên, tìm được 4 trong 67 người vượt ngưỡng.</p>
+<small>Average Precision trên 700 cầu thủ test · Mốc kỳ vọng theo tuổi và nhóm overall</small>
+<footer><span>U21</span><span>03</span></footer>
+</section>
+<section>
+<header>CHIẾN THUẬT · HOÀI ĐỨC</header>
+<h2>Giảm trọng số tốc độ, ai còn top 3?</h2>
+<div class="metrics"><div class="metric"><strong>75,1%</strong>ứng viên giữ top 3 trong nhóm (586/780)</div></div>
+<div class="track"><i style="width:75.13%"></i></div>
+<p>Tốc độ chiếm ½ điểm ban đầu, giảm còn ⅓ khi thử lại.</p>
+<small>So trong từng nhóm cùng vị trí, nhóm tuổi và nhóm overall.</small>
+<footer><span>PRESSING</span><span>04</span></footer>
+</section>
+<section class="dark">
+<header>QUỸ LƯƠNG CLB · ĐÌNH TUẤN</header>
+<h2>33 người trong đội hình, ví vẫn chỉ có một</h2>
+<div class="metrics"><div class="metric"><strong class="lime">34/55</strong>CLB giữ vị trí trong nhóm 10% chi lương thấp hơn dự kiến qua các cách tính.</div></div>
+<p>Lecce và Huddersfield Town nằm trong nhóm dẫn đầu.</p>
+<small>So với quỹ lương dự kiến theo chất lượng top 11, quy mô đội và giải đấu.</small>
+<footer><span>Mẫu chính · 542 CLB, 30 giải</span><span>05</span></footer>
+</section>
+<section>
+<header>VỊ TRÍ · ĐÌNH TUẤN</header>
+<h2>Đổi vai trò, mất mấy điểm?</h2>
+<div class="metrics"><div class="metric"><strong>71,9%</strong>giảm tối đa 1 điểm khi sang vai trò tốt thứ hai</div><div class="metric"><strong>4</strong>vai trò là trung vị nếu cho phép giảm tối đa 2 điểm</div></div>
+<p class="quote">HLV: “Hôm nay đá trái nhé.”<br>Cầu thủ: “Miễn thầy đừng bắt em làm thủ môn.”</p>
+<footer><span>17.107 cầu thủ sân · 10 vai trò</span><span>06</span></footer>
+</section>
+<section class="green">
+<header>DANH TIẾNG · DANH TOÀN</header>
+<h2>Danh tiếng đi cùng mức lương cao hơn</h2>
+<div class="metrics"><div class="metric"><strong>+8%</strong>mức 2 so với mức 1</div><div class="metric"><strong>+20%</strong>mức 3 trở lên so với mức 1</div></div>
+<p>Ước lượng sau khi tính đến tuổi, overall, vị trí và giải đấu.</p>
+<small>Kết quả có thể đổi dấu khi thay cách đưa overall vào mô hình.</small>
+<footer><span>LƯƠNG TRONG GAME</span><span>07</span></footer>
+</section>
+<section>
+<header>CẦU THỦ NỘI VÀ NGOẠI · DANH TOÀN</header>
+<h2>Chênh lệch lương thu hẹp sau điều chỉnh</h2>
+<div class="metrics"><div class="metric"><strong>+113,4%</strong>chênh lệch thô</div><div class="metric"><strong>+0,3%</strong>chênh lệch sau điều chỉnh</div></div>
+<p>Khoảng tin cậy 95% từ −1,2% đến +1,7%.</p>
+<small>So sánh trong cùng giải, có tính đến tuổi, vị trí và overall.</small>
+<footer><span>18.130 cầu thủ trong mẫu chính</span><span>08</span></footer>
+</section>
+<section class="dark">
+<header>CHỐT ĐỘI</header>
+<h2>So đúng nhóm rồi hãy nhìn bảng xếp hạng.</h2>
+<div class="metrics"><div class="metric"><b class="lime">Scouting</b><p>Thêm kỹ năng, AP tăng 0,006.</p></div><div class="metric"><b class="lime">Pressing</b><p>3/4 ứng viên giữ top 3.</p></div><div class="metric"><b class="lime">Tiền lương</b><p>Khoảng cách nội–ngoại gộp gần 0 sau điều chỉnh.</p></div></div>
+<p>Số liệu mô tả mùa FIFA 22 trong game. Kết quả phụ thuộc vào cách lập nhóm và mô hình.</p>
+<footer><span>HỎI &amp; ĐÁP</span><span>09</span></footer>
+</section>
