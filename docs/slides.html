@@ -1,174 +1,37 @@
-<!doctype html>
-<html lang="vi">
-<meta charset="utf-8">
-<title>FIFA 22 · Đọc chỉ số trước khi chốt đội</title>
-<style>
-@page{size:1280px 720px;margin:0}
-*{box-sizing:border-box}
-html{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-body{margin:0;font:26px/1.25 "Segoe UI",sans-serif;color:#122923;background:#e6ebdc}
-section{width:1280px;height:720px;padding:62px 82px;position:relative;break-after:page;overflow:hidden;background:#f4f2e7}
-section:last-child{break-after:auto}
-.dark{background:#12392f;color:#f4f2e7}
-.green{background:#e1e9d1}
-header,footer{font-size:21px;font-weight:650;letter-spacing:.06em}
-header{border-bottom:1px solid currentColor;padding-bottom:14px}
-footer{position:absolute;bottom:38px;left:82px;right:82px;display:flex;justify-content:space-between}
-h1,h2,p{margin:0}
-h1{font-size:92px;line-height:1.02;letter-spacing:-.035em;margin:56px 0 26px}
-h2{font-size:61px;line-height:1.06;letter-spacing:-.045em;margin:34px 0 28px;max-width:1120px}
-p{max-width:950px}
-.metrics{display:flex;gap:56px;margin:30px 0 24px}
-.metric{flex:1;border-top:2px solid currentColor;padding-top:12px}
-strong{display:block;font-size:91px;letter-spacing:-.035em;line-height:1.14}
-small{display:block;font-size:22px;margin-top:14px}
-.lime{color:#dff68b}
-.pitch{position:absolute;right:-32px;top:130px;width:430px;height:430px;border:2px solid #83a595;border-radius:50%;opacity:.38}
-.pitch:after{content:"";position:absolute;top:-95px;bottom:-95px;left:50%;border-left:2px solid #83a595}
-.quote{margin-top:24px;padding-left:15px;border-left:4px solid #82a34d;font-size:23px}
-.track{width:100%;height:20px;background:#b9c7ad;margin:23px 0;border-radius:10px}
-.track i{display:block;background:#32644a;height:100%;border-radius:10px}
-.ap-bar{height:8px;margin:16px 0 0;background:#b9c7ad;border-radius:4px}
-.ap-bar i{height:100%;display:block;background:#37604d;border-radius:4px}
-a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
-
-.motive{background:#12392f;color:#f4f2e7}
-.motive-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;margin-top:42px;align-items:center}
-.motive h2{font-size:54px;margin:0 0 24px}
-.motive p{font-size:26px;margin-bottom:24px}
-.motive b{color:#dff68b}
-.photo{width:375px;height:375px;justify-self:end;background:#275545 url('slides-football.png') no-repeat;background-size:300% 200%;border-radius:4px}
-.dark .track i{background:#dff68b}
-.chart-note{margin-top:18px}
-</style>
-<section class="dark">
-<header>CSC17104 · PROGRAMMING FOR DATA SCIENCE · FIT HCMUS</header>
-<div class="pitch" aria-hidden="true"></div>
-<h1>Đọc chỉ số<br><span class="lime">trước khi chốt đội.</span></h1>
-<p>Sáu câu hỏi từ FIFA 22 Career Mode</p>
-<footer><span>Dương Hoài Đức (24120040) · Nguyễn Đình Tuấn (24120237) · Dương Danh Toàn (24120230)</span><span>FIFA 22</span></footer>
-</section>
-<section>
-<header>DỮ LIỆU</header>
-<h2>Một dòng, một cầu thủ</h2>
-<div class="metrics"><div class="metric"><strong>19.239</strong>cầu thủ</div><div class="metric"><strong>110</strong>thuộc tính</div></div>
-<p>Chỉ số, vị trí và lương trong FIFA 22 của EA Sports.</p>
-<footer><span>SoFIFA · <a href="https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset">Bộ dữ liệu của Stefano Leone</a> · CC0</span><span>02</span></footer>
-</section>
-<section class="motive">
-<header>CHỌN CẦU THỦ TRẺ</header>
-<div class="motive-grid">
-<div><h2>Có thể tìm U21 vượt mức tiềm năng kỳ vọng?</h2>
-<p><b>Ai quan tâm?</b> Người chơi Career Mode muốn lập danh sách mua cầu thủ trẻ.</p>
-<p>So với U21 cùng tuổi và nhóm overall, rồi thử xem bốn chỉ số kỹ năng có giúp lọc tốt hơn.</p></div>
-<div class="photo" role="img" aria-label="Cầu thủ trẻ tập với cọc tiêu" style="background-position:0% 0%"></div>
-</div>
-<footer><span>Ảnh minh họa tạo bằng AI</span><span>03</span></footer>
-</section>
-<section class="green">
-<header>SCOUTING · HOÀI ĐỨC</header>
-<h2>Kỹ năng chỉ giúp lọc U21 nhỉnh hơn</h2>
-<div class="metrics"><div class="metric"><strong>0,124</strong>Tuổi + overall<div class="ap-bar" aria-hidden="true"><i style="width:12.4%"></i></div></div><div class="metric"><strong>0,130</strong>Thêm kỹ năng<div class="ap-bar" aria-hidden="true"><i style="width:13%"></i></div></div></div>
-<p>Trong 20 ứng viên, tìm được 4 trong 67 người vượt ngưỡng.</p>
-<small>Average Precision (0–1) trên 700 cầu thủ test · Điểm mốc: 0,096</small>
-<footer><span><a href="https://github.com/Hoaiduc195/fifa_22_players/blob/517b577/notebooks/003_q1_u21.ipynb">U21</a></span><span>04</span></footer>
-</section>
-<section class="motive">
-<header>ĐÁ PRESSING CAO</header>
-<div class="motive-grid">
-<div><h2>Hồ sơ nào phù hợp với lối đá pressing cao?</h2>
-<p><b>Ai quan tâm?</b> Người chơi muốn chọn cầu thủ cho đội đá áp sát.</p>
-<p>Chấm điểm từ thể lực, độ quyết liệt, tăng tốc và tốc độ nước rút. So trong nhóm tương đương rồi thử giảm trọng số tốc độ.</p></div>
-<div class="photo" role="img" aria-label="Hai cầu thủ áp sát người giữ bóng" style="background-position:50% 0%"></div>
-</div>
-<footer><span>Ảnh minh họa tạo bằng AI</span><span>05</span></footer>
-</section>
-<section>
-<header>CHIẾN THUẬT · HOÀI ĐỨC</header>
-<h2>Giảm trọng số tốc độ, ai còn top 3?</h2>
-<div class="metrics"><div class="metric"><strong>75,1%</strong>ứng viên giữ top 3 trong nhóm (586/780)</div></div>
-<div class="track"><i style="width:75.13%"></i></div>
-<p>Giảm phần điểm dành cho tốc độ từ ½ xuống ⅓.</p>
-<small>16.301 cầu thủ sân trong các nhóm cùng vị trí, tuổi và overall.</small>
-<footer><span><a href="https://github.com/Hoaiduc195/fifa_22_players/blob/517b577/notebooks/004_q4_pressing.ipynb">PRESSING</a></span><span>06</span></footer>
-</section>
-<section class="motive">
-<header>QUỸ LƯƠNG CLB</header>
-<div class="motive-grid">
-<div><h2>Đội nào có chất lượng tốt so với quỹ lương?</h2>
-<p><b>Ai quan tâm?</b> Người chơi muốn chọn CLB để bắt đầu Career Mode với ngân sách hạn chế.</p>
-<p>Ước lượng quỹ lương theo chất lượng top 11, số cầu thủ và giải đấu. So quỹ lương thực tế với mốc đó.</p></div>
-<div class="photo" role="img" aria-label="Cầu thủ một đội bóng bước ra sân nhỏ" style="background-position:100% 0%"></div>
-</div>
-<footer><span>Ảnh minh họa tạo bằng AI</span><span>07</span></footer>
-</section>
-<section class="dark">
-<header>QUỸ LƯƠNG CLB · ĐÌNH TUẤN</header>
-<h2>Đội hình tốt, quỹ lương vừa túi</h2>
-<div class="metrics"><div class="metric"><strong class="lime">34/55</strong>CLB vẫn thuộc nhóm 10% có quỹ lương thấp hơn dự kiến qua các cách tính.</div></div>
-<div class="track" aria-hidden="true"><i style="width:61.82%"></i></div>
-<p>Lecce và Huddersfield Town nằm trong nhóm dẫn đầu.</p>
-<small>So theo chất lượng top 11, quy mô đội và giải đấu. Mẫu chính gồm các giải ít lương sàn.</small>
-<footer><span><a href="https://github.com/Hoaiduc195/fifa_22_players/blob/8635717/notebooks/q2q3.ipynb">Mẫu chính · 542 CLB, 30 giải</a></span><span>08</span></footer>
-</section>
-<section class="motive">
-<header>ĐA NĂNG VỊ TRÍ</header>
-<div class="motive-grid">
-<div><h2>Đổi vai trò mà mất ít điểm, ai làm được?</h2>
-<p><b>Ai quan tâm?</b> Người xếp đội hình khi thiếu người hoặc cần xoay tua.</p>
-<p>Đếm số vai trò có rating cách vai trò tốt nhất tối đa hai điểm. Kiểm tra thêm mức giảm ở vai trò tốt thứ hai.</p></div>
-<div class="photo" role="img" aria-label="Cầu thủ đổi hướng trong buổi tập" style="background-position:0% 100%"></div>
-</div>
-<footer><span>Ảnh minh họa tạo bằng AI</span><span>09</span></footer>
-</section>
-<section>
-<header>VỊ TRÍ · ĐÌNH TUẤN</header>
-<h2>Đổi vai trò, mất mấy điểm?</h2>
-<div class="metrics"><div class="metric"><strong>71,9%</strong>giảm tối đa 1 điểm khi sang vai trò tốt thứ hai<div class="ap-bar" aria-hidden="true"><i style="width:71.9%"></i></div></div><div class="metric"><strong>4</strong>vai trò (trung vị) nếu chấp nhận giảm tối đa 2 điểm</div></div>
-<p class="quote">HLV: “Hôm nay đá trái nhé.”<br>Cầu thủ: “Miễn thầy đừng bắt em làm thủ môn.”</p>
-<footer><span><a href="https://github.com/Hoaiduc195/fifa_22_players/blob/8635717/notebooks/q2q3.ipynb">17.107 cầu thủ sân · 10 vai trò</a></span><span>10</span></footer>
-</section>
-<section class="motive">
-<header>DANH TIẾNG VÀ LƯƠNG</header>
-<div class="motive-grid">
-<div><h2>Cầu thủ nổi tiếng có lương cao hơn bao nhiêu?</h2>
-<p><b>Ai quan tâm?</b> Người chơi đang cân nhắc ký hợp đồng với một cầu thủ nổi tiếng.</p>
-<p>So mức lương theo bậc danh tiếng sau khi tính đến tuổi, overall, vị trí và giải đấu.</p></div>
-<div class="photo" role="img" aria-label="Cầu thủ đi qua nhóm phóng viên ảnh" style="background-position:50% 100%"></div>
-</div>
-<footer><span>Ảnh minh họa tạo bằng AI</span><span>11</span></footer>
-</section>
-<section class="green">
-<header>DANH TIẾNG · DANH TOÀN</header>
-<h2>Danh tiếng đi cùng mức lương cao hơn</h2>
-<div class="metrics"><div class="metric"><strong>+8%</strong>mức 2 so với mức 1<small>KTC 95%: +4,9% đến +11,5%</small><div class="ap-bar" aria-hidden="true"><i style="width:26.67%"></i></div></div><div class="metric"><strong>+20%</strong>mức 3 trở lên so với mức 1<small>KTC 95%: +13,2% đến +27,6%</small><div class="ap-bar" aria-hidden="true"><i style="width:66.67%"></i></div></div></div>
-<p>Thang biểu đồ: 0–30% chênh lệch lương.</p>
-<small>Ước lượng có thể đảo chiều khi đổi cách mô hình hóa overall.</small>
-<footer><span><a href="https://github.com/Hoaiduc195/fifa_22_players/blob/92d19c2/notebooks/003_q6_q7_wage_analysis.ipynb">LƯƠNG TRONG GAME</a></span><span>12</span></footer>
-</section>
-<section class="motive">
-<header>CẦU THỦ NỘI VÀ NGOẠI</header>
-<div class="motive-grid">
-<div><h2>Trong cùng giải, cầu thủ ngoại có lương khác cầu thủ nội?</h2>
-<p><b>Ai quan tâm?</b> Người chơi đang cân nhắc mua cầu thủ nội hay ngoại.</p>
-<p>So chênh lệch lương trước và sau khi tính đến tuổi, overall, vị trí và giải đấu.</p></div>
-<div class="photo" role="img" aria-label="Hai đồng đội bước ra sân trước trận" style="background-position:100% 100%"></div>
-</div>
-<footer><span>Ảnh minh họa tạo bằng AI</span><span>13</span></footer>
-</section>
-<section>
-<header>CẦU THỦ NỘI VÀ NGOẠI · DANH TOÀN</header>
-<h2>Chênh lệch lương thu hẹp sau điều chỉnh</h2>
-<div class="metrics"><div class="metric"><strong>+113,4%</strong>chênh lệch thô<div class="ap-bar" aria-hidden="true"><i style="width:94.5%"></i></div></div><div class="metric"><strong>+0,3%</strong>chênh lệch sau điều chỉnh<div class="ap-bar" aria-hidden="true"><i style="width:0.25%"></i></div></div></div>
-<p>KTC 95% sau điều chỉnh: −1,2% đến +1,7%. Thang biểu đồ: 0–120%.</p>
-<small>Xác định quốc gia của giải từ cờ CLB và bỏ giải có nhiều quốc gia. Điều chỉnh theo tuổi, vị trí và overall.</small>
-<footer><span><a href="https://github.com/Hoaiduc195/fifa_22_players/blob/92d19c2/notebooks/003_q6_q7_wage_analysis.ipynb">18.130 cầu thủ trong mẫu chính</a></span><span>14</span></footer>
-</section>
-<section class="dark">
-<header>CHỐT ĐỘI</header>
-<h2>So đúng nhóm rồi hãy nhìn bảng xếp hạng.</h2>
-<div class="metrics"><div class="metric"><b class="lime">Scouting</b><p>Thêm kỹ năng, AP tăng 0,006.</p></div><div class="metric"><b class="lime">Pressing</b><p>3/4 ứng viên giữ top 3.</p></div><div class="metric"><b class="lime">Tiền lương</b><p>Bất ngờ: từ +113,4% còn +0,3% sau điều chỉnh.</p></div></div>
-<p>Các kết quả mô tả chỉ số trong game. Phân tích lương chỉ cho thấy mối liên hệ.</p>
-<p class="quote">Làm tiếp: kiểm tra xem các kết quả có lặp lại ở phiên bản FIFA khác.</p>
-<footer><span>HỎI &amp; ĐÁP</span><span>15</span></footer>
-</section>
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>FIFA 22 · Đọc chỉ số trước khi chốt đội</title><style>
+@page{size:1280px 720px;margin:0}*{box-sizing:border-box}html{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{margin:0;background:#e7eadf;font:25px/1.3 "Segoe UI",sans-serif;color:#142d25}section{position:relative;width:1280px;height:720px;padding:54px 76px;background:#f5f3e9;break-after:page;overflow:hidden}section:last-child{break-after:auto}.dark,.cover{background:#123b30;color:#f5f3e9}.green{background:#e3ebd6}header{font-size:18px;font-weight:700;letter-spacing:.1em;border-bottom:1px solid currentColor;padding-bottom:13px}h2{font-size:55px;letter-spacing:-.04em;line-height:1.08;margin:34px 0 28px}p{margin:0 0 20px;max-width:1040px}.lead{font-size:32px;line-height:1.25}.content{position:relative;z-index:1}.with-photo .content{width:55%;padding-right:40px}.with-photo h2{font-size:52px}.photo{position:absolute;right:0;top:87px;width:43%;height:552px;object-fit:cover}.cover h2{font-size:79px;margin-top:94px}.cover em{font-style:normal;color:#dff68b}.names{font-size:21px;margin-top:55px}footer{position:absolute;bottom:30px;left:76px;right:76px;display:flex;justify-content:space-between;align-items:end;font-size:16px;font-weight:600}a{color:inherit;text-underline-offset:3px}.blocks{display:flex;gap:30px;margin-top:46px}.blocks>div{flex:1;border-top:3px solid #427b5c;padding-top:14px}.dark .blocks>div{border-color:#dff68b}.blocks b{font-size:27px}.blocks p{font-size:24px;margin-top:13px}.chart{margin:35px 0 26px;width:100%}.bar-row{display:grid;grid-template-columns:285px 1fr 160px;gap:20px;align-items:center;margin:19px 0}.rail{height:28px;border-radius:3px;background:#c5d2ba}.rail i{display:block;height:100%;background:#39734f;border-radius:3px}.bar-row b{font-size:25px}.chart small{display:block;margin-top:20px;font-size:19px}.bigline{display:flex;align-items:center;gap:35px;margin:40px 0}.bigline strong{font-size:100px;letter-spacing:-.05em;white-space:nowrap}.bigline span{font-size:29px;max-width:600px}.quote{border-left:5px solid #83a55c;padding-left:18px;margin-top:28px;font-size:24px}.credits{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;margin-top:35px}.credits p{margin:0 0 15px;font-size:23px}.credit-note{font-size:22px;margin-top:28px}
+</style><section class="cover with-photo"><header>CSC17104 · PROGRAMMING FOR DATA SCIENCE · FIT HCMUS</header><div class="content"><h2>Đọc chỉ số<br><em>trước khi chốt đội.</em></h2><p class="lead">Sáu câu hỏi từ FIFA 22 Career Mode</p><p class="names">Dương Hoài Đức · 24120040<br>Nguyễn Đình Tuấn · 24120237<br>Dương Danh Toàn · 24120230</p></div><img class="photo" src="photo-stadium.jpg" alt="Ảnh bóng đá minh họa"><footer><span>Ảnh: <a href="https://unsplash.com/photos/football-field-stadium-k2Dok1fHmy8">lcs _vgt / Unsplash</a></span><span>01</span></footer></section>
+<section class=" "><header>DỮ LIỆU</header><div class="content"><h2>19.239 cầu thủ, 110 thuộc tính</h2><div class="blocks"><div><b>Nguồn</b><p>FIFA 22 Complete Player Dataset, tổng hợp từ SoFIFA.</p></div><div><b>Một dòng</b><p>Một hồ sơ cầu thủ với chỉ số, vị trí, CLB và lương.</p></div><div><b>Phạm vi</b><p>Mỗi câu hỏi lọc dữ liệu riêng theo các cột cần thiết.</p></div></div></div><footer><span>Nguồn: <a href="https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset">Stefano Leone / Kaggle</a> · CC0</span><span>02</span></footer></section>
+<section class="green "><header>BẢN ĐỒ CÂU HỎI</header><div class="content"><h2>Từ chọn người đến cân đối ngân sách</h2><div class="blocks"><div><b>Chọn cầu thủ</b><p>U21 vượt kỳ vọng · hồ sơ pressing · đa năng vị trí</p></div><div><b>Chọn và quản lý CLB</b><p>Chất lượng đội hình so với quỹ lương</p></div><div><b>Ước tính chi phí</b><p>Danh tiếng và lương · cầu thủ nội và ngoại</p></div></div></div><footer><span></span><span>03</span></footer></section>
+<section class="dark with-photo"><header>CẦU THỦ TRẺ · HOÀI ĐỨC</header><div class="content"><h2>Ai có tiềm năng cao hơn kỳ vọng?</h2><p class="lead">Người chơi Career Mode muốn tìm U21 đáng đưa vào danh sách theo dõi.</p><p>So cầu thủ với những người cùng tuổi và dải overall để tìm người có potential nổi bật.</p></div><img class="photo" src="photo-training.jpg" alt="Ảnh bóng đá minh họa"><footer><span>Ảnh: <a href="https://unsplash.com/photos/soccer-players-warming-up-on-a-stadium-field-before-game-_xLfo1r9nGM">Tanya Barrow / Unsplash</a></span><span>04</span></footer></section>
+<section class=" "><header>CẦU THỦ TRẺ · CÁCH LÀM</header><div class="content"><h2>Thế nào là “vượt kỳ vọng”?</h2><div class="blocks"><div><b>Mức kỳ vọng</b><p>Potential trung bình của nhóm cùng tuổi và dải overall 5 điểm trong tập huấn luyện.</p></div><div><b>Mức vượt</b><p>Potential của cầu thủ trừ mức kỳ vọng của nhóm.</p></div><div><b>Nhãn dương</b><p>Mức vượt lớn hơn phân vị 90 của tập huấn luyện.</p></div></div></div><footer><span>Ví dụ minh họa: kỳ vọng 80, potential 86 → vượt 6 điểm.</span><span>05</span></footer></section>
+<section class=" "><header>CẦU THỦ TRẺ · CÁCH ĐÁNH GIÁ</header><div class="content"><h2>Xếp hạng trước, kiểm tra sau</h2><div class="blocks"><div><b>Dữ liệu đầu vào</b><p>Tuổi, overall; phương án thứ hai thêm trung bình 4 kỹ năng.</p></div><div><b>Chọn cách xếp hạng</b><p>Chia development thành 5 phần để so sánh các cách dự đoán.</p></div><div><b>Kiểm tra cuối</b><p>Đánh giá trên 700 cầu thủ test bằng Average Precision (AP).</p></div></div></div><footer><span>Bốn kỹ năng: tăng tốc, tốc độ, thể lực và khống chế bóng.</span><span>06</span></footer></section>
+<section class="green "><header>CẦU THỦ TRẺ · PHÁT HIỆN</header><div class="content"><h2>Thêm kỹ năng chỉ cải thiện nhẹ</h2><div class="chart"><div class="bar-row"><span>Tỷ lệ chung</span><div class="rail"><i style="width:64.00%"></i></div><b>0,096</b></div><div class="bar-row"><span>Tuổi + overall</span><div class="rail"><i style="width:82.67%"></i></div><b>0,124</b></div><div class="bar-row"><span>Thêm kỹ năng</span><div class="rail"><i style="width:86.67%"></i></div><b>0,130</b></div><small>Average Precision trên tập test · trục từ 0 đến 0,15</small></div><p>AP càng cao, các cầu thủ vượt ngưỡng càng có xu hướng nằm gần đầu danh sách.</p></div><footer><span></span><span>07</span></footer></section>
+<section class=" "><header>CẦU THỦ TRẺ · DIỄN GIẢI</header><div class="content"><h2>Top 20 tìm được 4 trong 67</h2><div class="bigline"><strong>4/20</strong><span>ứng viên trong top 20 vượt ngưỡng<br><b>63/67</b> cầu thủ vượt ngưỡng còn nằm ngoài top 20</span></div><p>Danh sách giúp bắt đầu tìm kiếm, nhưng còn bỏ sót nhiều người. Kết quả phụ thuộc cách chia nhóm và chỉ số FIFA 22.</p></div><footer><span>Nguồn: notebooks/003_q1_u21.ipynb</span><span>08</span></footer></section>
+<section class="dark with-photo"><header>PRESSING · HOÀI ĐỨC</header><div class="content"><h2>Ai hợp đội đá áp sát?</h2><p class="lead">Người chơi cần so những cầu thủ có hồ sơ thể chất phù hợp pressing.</p><p>Cùng một overall, lựa chọn có thể khác nhau khi ưu tiên thể lực hay tốc độ.</p></div><img class="photo" src="photo-match.jpg" alt="Ảnh bóng đá minh họa"><footer><span>Ảnh: <a href="https://unsplash.com/photos/soccer-players-on-a-green-field-during-a-match-Au4DgDQYmtQ">Carlos Ibáñez / Unsplash</a></span><span>09</span></footer></section>
+<section class=" "><header>PRESSING · CÁCH LÀM</header><div class="content"><h2>Bốn chỉ số tạo thành một điểm</h2><div class="blocks"><div><b>Thể lực</b><p>Stamina và aggression mô tả sức bền, sự quyết liệt.</p></div><div><b>Tốc độ</b><p>Acceleration và sprint speed mô tả khả năng tăng tốc, chạy nhanh.</p></div><div><b>So trong nhóm</b><p>Cùng vị trí chính, dải tuổi và dải overall 5 điểm; nhóm có ít nhất 10 người.</p></div></div></div><footer><span>Điểm chính là trung bình đều của 4 chỉ số.</span><span>10</span></footer></section>
+<section class=" "><header>PRESSING · KIỂM TRA</header><div class="content"><h2>Nếu bớt ưu tiên tốc độ?</h2><p>Hai công thức dùng cùng bốn chỉ số, nhưng chia trọng số khác nhau.</p><div class="blocks"><div><b>Công thức chính</b><p>Mỗi chỉ số ¼ điểm. Hai chỉ số tốc độ chiếm tổng cộng ½.</p></div><div><b>Công thức phụ</b><p>Gộp hai chỉ số tốc độ thành một thành phần. Tốc độ chiếm ⅓.</p></div></div><p class="quote">Xem những người trong top 3 của mỗi nhóm có còn giữ vị trí không.</p></div><footer><span></span><span>11</span></footer></section>
+<section class="green "><header>PRESSING · PHÁT HIỆN</header><div class="content"><h2>Ba phần tư giữ được top 3</h2><div class="chart"><div class="bar-row"><span>Giữ top 3</span><div class="rail"><i style="width:75.13%"></i></div><b>586 / 780</b></div><div class="bar-row"><span>Không giữ top 3</span><div class="rail"><i style="width:24.87%"></i></div><b>194 / 780</b></div><small>Số ứng viên trong top 3 theo công thức chính</small></div><p><b>75,1%</b> vẫn nằm trong top 3 khi giảm trọng số tốc độ.</p></div><footer><span></span><span>12</span></footer></section>
+<section class=" "><header>PRESSING · DIỄN GIẢI</header><div class="content"><h2>Điểm cao là một gợi ý</h2><div class="bigline"><strong>16.301</strong><span>cầu thủ sân trong các nhóm đủ điều kiện so sánh</span></div><p>Hãy xem thứ hạng trong nhóm tương đương và kiểm tra lại ứng viên khi đổi trọng số.</p><p class="quote">Dữ liệu không đo số lần pressing thành công trong trận.</p></div><footer><span>Nguồn: notebooks/004_q4_pressing.ipynb</span><span>13</span></footer></section>
+<section class="dark with-photo"><header>QUỸ LƯƠNG CLB · ĐÌNH TUẤN</header><div class="content"><h2>Đội hình tốt, quỹ lương vừa túi?</h2><p class="lead">Người chơi muốn chọn CLB để bắt đầu Career Mode với nguồn lực hạn chế.</p><p>So quỹ lương với các CLB cùng giải có chất lượng và quy mô tương đương.</p></div><img class="photo" src="photo-balls.jpg" alt="Ảnh bóng đá minh họa"><footer><span>Ảnh: <a href="https://unsplash.com/photos/soccer-balls-lined-up-on-a-green-field-XcXgWqsC18w">Alfonso Scarpa / Unsplash</a></span><span>14</span></footer></section>
+<section class=" "><header>QUỸ LƯƠNG CLB · DỮ LIỆU</header><div class="content"><h2>Đo chất lượng và chi phí thế nào?</h2><div class="blocks"><div><b>Chất lượng</b><p>Overall trung bình của 11 người có overall cao nhất.</p></div><div><b>Chi phí</b><p>Tổng wage_eur của toàn bộ cầu thủ CLB trong dữ liệu.</p></div><div><b>Mẫu chính</b><p>542 CLB ở 30 giải có ít cầu thủ chạm mức lương sàn €500.</p></div></div></div><footer><span>Top 11 theo overall có thể không tạo thành đội hình hợp lệ theo vị trí.</span><span>15</span></footer></section>
+<section class=" "><header>QUỸ LƯƠNG CLB · CÁCH LÀM</header><div class="content"><h2>So lương thực tế với mức dự kiến</h2><p>Mô hình ước lượng log quỹ lương theo chất lượng top 11, số cầu thủ và giải đấu.</p><div class="blocks"><div><b>Tỷ lệ dưới 1</b><p>CLB có quỹ lương thấp hơn mức mô hình dự kiến.</p></div><div><b>Tỷ lệ trên 1</b><p>CLB có quỹ lương cao hơn mức mô hình dự kiến.</p></div></div><p class="quote">Đây là phép so sánh trong dữ liệu, không phải dự toán chuyển nhượng.</p></div><footer><span></span><span>16</span></footer></section>
+<section class="green "><header>QUỸ LƯƠNG CLB · PHÁT HIỆN</header><div class="content"><h2>Một vài CLB lệch khá xa mức dự kiến</h2><div class="chart"><div class="bar-row"><span>Lecce</span><div class="rail"><i style="width:15.33%"></i></div><b>0,46 lần</b></div><div class="bar-row"><span>Mức dự kiến</span><div class="rail"><i style="width:33.33%"></i></div><b>1,00 lần</b></div><div class="bar-row"><span>Celtic</span><div class="rail"><i style="width:85.33%"></i></div><b>2,56 lần</b></div><small>Lương thực tế / lương dự kiến · thang 0–3 lần · phân tích chính</small></div><p>Lecce thấp hơn, Celtic cao hơn mức mô hình ước lượng.</p></div><footer><span></span><span>17</span></footer></section>
+<section class=" "><header>QUỸ LƯƠNG CLB · ĐỘ BỀN</header><div class="content"><h2>34 trong 55 CLB vẫn ở nhóm thấp</h2><div class="bigline"><strong>34/55</strong><span>giữ vị trí trong nhóm 10% thấp nhất qua ba cách tính</span></div><p>Kiểm tra thêm bằng overall trung bình toàn đội và mẫu có thêm các giải nhiều lương sàn.</p><p class="quote">Thứ hạng từng CLB là ước lượng thô, còn phụ thuộc cách đo chất lượng.</p></div><footer><span>Nguồn: notebooks/q2q3.ipynb · branch feat/q2q3</span><span>18</span></footer></section>
+<section class="dark with-photo"><header>ĐA NĂNG VỊ TRÍ · ĐÌNH TUẤN</header><div class="content"><h2>Đổi vị trí mà mất ít điểm?</h2><p class="lead">Người xếp đội hình cần phương án xoay tua khi thiếu cầu thủ.</p><p>Câu hỏi tìm các vai trò có rating gần với vai trò tốt nhất của mỗi người.</p></div><img class="photo" src="photo-players.jpg" alt="Ảnh bóng đá minh họa"><footer><span>Ảnh: <a href="https://unsplash.com/photos/soccer-players-training-on-a-field-BZGIyawVX0s">christopher lemercier / Unsplash</a></span><span>19</span></footer></section>
+<section class=" "><header>ĐA NĂNG VỊ TRÍ · CÁCH LÀM</header><div class="content"><h2>Đếm vai trò trong khoảng 2 điểm</h2><p>Gộp các cột đối xứng có rating giống nhau và chỉ giữ phần điểm gốc của rating.</p><div class="blocks"><div><b>Ví dụ</b><p>CM 80 · CAM 79 · CDM 77</p></div><div><b>Kết quả</b><p>CM và CAM nằm trong 2 điểm so với 80 → có 2 vai trò.</p></div></div><p class="quote">Phân tích 17.107 cầu thủ sân trên 10 vai trò.</p></div><footer><span></span><span>20</span></footer></section>
+<section class="green "><header>ĐA NĂNG VỊ TRÍ · PHÁT HIỆN</header><div class="content"><h2>Đổi vai trò thường chỉ giảm nhẹ</h2><div class="chart"><div class="bar-row"><span>Giảm tối đa 1 điểm</span><div class="rail"><i style="width:71.90%"></i></div><b>71,9%</b></div><div class="bar-row"><span>Hòa điểm tốt nhất</span><div class="rail"><i style="width:37.00%"></i></div><b>37,0%</b></div><small>Tỷ lệ cầu thủ sân · vai trò tốt thứ hai</small></div><p>Trung vị mỗi cầu thủ có <b>4 vai trò</b> nằm trong khoảng 2 điểm.</p></div><footer><span></span><span>21</span></footer></section>
+<section class=" "><header>ĐA NĂNG VỊ TRÍ · SO SÁNH</header><div class="content"><h2>Tiền vệ trung tâm linh hoạt hơn</h2><div class="chart"><div class="bar-row"><span>Liệt kê CM</span><div class="rail"><i style="width:81.50%"></i></div><b>4,89</b></div><div class="bar-row"><span>Liệt kê CAM</span><div class="rail"><i style="width:76.00%"></i></div><b>4,56</b></div><div class="bar-row"><span>Liệt kê CB</span><div class="rail"><i style="width:31.00%"></i></div><b>1,86</b></div><small>Số vai trò trung bình trong khoảng 2 điểm · thang 0–6 · so sánh thô</small></div><p>Trong nhóm overall từ 75, Marcos Alonso và A. Král có cả 10 vai trò trong khoảng này.</p></div><footer><span></span><span>22</span></footer></section>
+<section class=" "><header>ĐA NĂNG VỊ TRÍ · DIỄN GIẢI</header><div class="content"><h2>Danh sách vị trí thường đáng tin</h2><div class="bigline"><strong>81,5%</strong><span>cầu thủ có ít nhất một vị trí được liệt kê đạt rating cao nhất</span></div><p>Ngưỡng 2 điểm là lựa chọn của nhóm. Rating vai trò là chỉ số trong game.</p><p class="quote">HLV: “Hôm nay đá trái nhé.” · Cầu thủ: “Miễn thầy đừng bắt em làm thủ môn.”</p></div><footer><span>Nguồn: notebooks/q2q3.ipynb · branch feat/q2q3</span><span>23</span></footer></section>
+<section class="dark with-photo"><header>DANH TIẾNG VÀ LƯƠNG · DANH TOÀN</header><div class="content"><h2>Nổi tiếng hơn, lương cao hơn?</h2><p class="lead">Người chơi cân nhắc chi phí lương khi chiêu mộ cầu thủ danh tiếng.</p><p>So cầu thủ cùng tuổi, overall, vị trí chính và giải đấu.</p></div><img class="photo" src="photo-crowd.jpg" alt="Ảnh bóng đá minh họa"><footer><span>Ảnh: <a href="https://unsplash.com/photos/a-crowd-of-people-at-a-soccer-game-wScDqBYz6sQ">Emerson Vieira / Unsplash</a></span><span>24</span></footer></section>
+<section class=" "><header>DANH TIẾNG VÀ LƯƠNG · CÁCH LÀM</header><div class="content"><h2>So các nhóm tương đương</h2><div class="blocks"><div><b>Nhóm danh tiếng</b><p>Mức 1, mức 2 và nhóm 3+; mức 5 chỉ có 8 cầu thủ.</p></div><div><b>Biến điều chỉnh</b><p>Tuổi, tuổi bình phương, overall, vị trí chính và giải đấu.</p></div><div><b>Mô hình</b><p>Hồi quy log1p(lương), khoảng tin cậy 95% với sai số chuẩn HC3.</p></div></div></div><footer><span>Mẫu phân tích: 19.178 cầu thủ có thông tin cần thiết.</span><span>25</span></footer></section>
+<section class="green "><header>DANH TIẾNG VÀ LƯƠNG · PHÁT HIỆN</header><div class="content"><h2>Nhóm danh tiếng cao có lương cao hơn</h2><div class="chart"><div class="bar-row"><span>Mức 2 so với mức 1</span><div class="rail"><i style="width:26.67%"></i></div><b>+8%</b></div><div class="bar-row"><span>Mức 3+ so với mức 1</span><div class="rail"><i style="width:66.67%"></i></div><b>+20%</b></div><small>Chênh lệch sau điều chỉnh · thang 0–30%</small></div><p>Khoảng tin cậy 95% lần lượt là <b>+4,9% đến +11,5%</b> và <b>+13,2% đến +27,6%</b>.</p></div><footer><span></span><span>26</span></footer></section>
+<section class=" "><header>DANH TIẾNG VÀ LƯƠNG · KIỂM TRA</header><div class="content"><h2>Kết quả nhạy với cách dùng overall</h2><div class="blocks"><div><b>Mô hình chính</b><p>Xem từng giá trị overall là một nhóm; mức 2 và 3+ đều có chênh lệch dương.</p></div><div><b>Biến thể</b><p>Dùng overall bậc hai cho ước lượng ngược dấu; mô hình này khớp kém hơn ở overall cao.</p></div></div><p class="quote">Dấu và độ lớn cần được đọc cùng lựa chọn mô hình.</p></div><footer><span></span><span>27</span></footer></section>
+<section class=" "><header>DANH TIẾNG VÀ LƯƠNG · DIỄN GIẢI</header><div class="content"><h2>Đừng bỏ qua overall khi so lương</h2><p class="lead">Danh tiếng cao thường đi cùng overall cao. So lương thô có thể cho khoảng cách lớn hơn nhiều.</p><p>Kết quả mô tả mối liên hệ trong FIFA 22. Nhóm chưa thể tách riêng tác động nhân quả của danh tiếng.</p></div><footer><span>Nguồn: notebooks/003_q6_q7_wage_analysis.ipynb · branch feat/q6q7</span><span>28</span></footer></section>
+<section class="dark with-photo"><header>CẦU THỦ NỘI VÀ NGOẠI · DANH TOÀN</header><div class="content"><h2>Cầu thủ ngoại có lương khác?</h2><p class="lead">Người chơi cân nhắc tuyển cầu thủ nội hoặc ngoại trong cùng một giải.</p><p>So chênh lệch trước và sau khi tính đến tuổi, overall và vị trí.</p></div><img class="photo" src="photo-game.jpg" alt="Ảnh bóng đá minh họa"><footer><span>Ảnh: <a href="https://unsplash.com/photos/a-soccer-game-in-progress-with-players-on-the-field-2eaelSsW7oQ">Hendrik Schlott / Unsplash</a></span><span>29</span></footer></section>
+<section class=" "><header>CẦU THỦ NỘI VÀ NGOẠI · CHUẨN BỊ</header><div class="content"><h2>Gắn nhãn theo quốc gia của giải</h2><div class="blocks"><div><b>Quốc gia giải</b><p>Suy ra từ mã cờ của CLB trong chính bộ dữ liệu.</p></div><div><b>Nội hay ngoại</b><p>So quốc tịch cầu thủ với quốc gia hoặc vùng của giải.</p></div><div><b>Mẫu chính</b><p>18.130 cầu thủ; loại các giải có CLB mang cờ nhiều quốc gia.</p></div></div></div><footer><span>England, Scotland, Wales và Northern Ireland được xem là các vùng riêng.</span><span>30</span></footer></section>
+<section class="green "><header>CẦU THỦ NỘI VÀ NGOẠI · PHÁT HIỆN</header><div class="content"><h2>Khoảng cách thu hẹp sau điều chỉnh</h2><div class="chart"><div class="bar-row"><span>Chênh lệch thô</span><div class="rail"><i style="width:94.50%"></i></div><b>+113,4%</b></div><div class="bar-row"><span>Sau điều chỉnh</span><div class="rail"><i style="width:0.25%"></i></div><b>+0,3%</b></div><small>Cầu thủ ngoại so với cầu thủ nội · thang 0–120%</small></div><p>Khoảng tin cậy 95% sau điều chỉnh: <b>−1,2% đến +1,7%</b>.</p></div><footer><span></span><span>31</span></footer></section>
+<section class=" "><header>CẦU THỦ NỘI VÀ NGOẠI · KIỂM TRA</header><div class="content"><h2>Kết quả gộp gần 0 qua các cách tính</h2><p>Các biến thể loại lương sàn, đổi cách mô hình hóa overall, gộp vùng UK hoặc thêm giải đa quốc gia.</p><div class="blocks"><div><b>Ước lượng</b><p>Từ −0,4% đến +1,4% qua các biến thể.</p></div><div><b>Khoảng tin cậy</b><p>Các khoảng đều chứa 0 ở mức tin cậy 95%.</p></div></div><p class="quote">Kết quả gộp có thể che đi khác biệt giữa từng giải.</p></div><footer><span></span><span>32</span></footer></section>
+<section class=" "><header>CẦU THỦ NỘI VÀ NGOẠI · DIỄN GIẢI</header><div class="content"><h2>So trong cùng giải và cùng hồ sơ</h2><p class="lead">Sau điều chỉnh, dữ liệu chưa cho thấy chênh lệch lương có hệ thống ở mức gộp.</p><p>Nhãn nội/ngoại được tính từ quốc tịch và quốc gia của giải, không phản ánh quy định đăng ký thực tế.</p></div><footer><span>Nguồn: notebooks/003_q6_q7_wage_analysis.ipynb · branch feat/q6q7</span><span>33</span></footer></section>
+<section class="dark "><header>CHỐT ĐỘI</header><div class="content"><h2>Sáu câu hỏi, sáu cách nhìn</h2><div class="blocks"><div><b>Tìm người</b><p>U21 và pressing giúp rút ngắn danh sách; kết quả phụ thuộc cách chấm.</p></div><div><b>Xếp đội</b><p>Vai trò thay thế và quỹ lương giúp cân đối lựa chọn.</p></div><div><b>Đọc lương</b><p>So cầu thủ tương đương và xem độ nhạy trước khi kết luận.</p></div></div></div><footer><span></span><span>34</span></footer></section>
+<section class=" "><header>NGUỒN ẢNH</header><div class="content"><h2>Ảnh bóng đá minh họa</h2><div class="credits"><p><a href="https://unsplash.com/photos/soccer-players-warming-up-on-a-stadium-field-before-game-_xLfo1r9nGM">Tanya Barrow</a> · Unsplash</p><p><a href="https://unsplash.com/photos/soccer-players-on-a-green-field-during-a-match-Au4DgDQYmtQ">Carlos Ibáñez</a> · Unsplash</p><p><a href="https://unsplash.com/photos/soccer-balls-lined-up-on-a-green-field-XcXgWqsC18w">Alfonso Scarpa</a> · Unsplash</p><p><a href="https://unsplash.com/photos/football-field-stadium-k2Dok1fHmy8">lcs _vgt</a> · Unsplash</p><p><a href="https://unsplash.com/photos/a-crowd-of-people-at-a-soccer-game-wScDqBYz6sQ">Emerson Vieira</a> · Unsplash</p><p><a href="https://unsplash.com/photos/soccer-players-training-on-a-field-BZGIyawVX0s">christopher lemercier</a> · Unsplash</p><p><a href="https://unsplash.com/photos/a-soccer-game-in-progress-with-players-on-the-field-2eaelSsW7oQ">Hendrik Schlott</a> · Unsplash</p></div><p class="credit-note">Ảnh chụp thật, dùng theo <a href="https://unsplash.com/license">Unsplash License</a>. Ảnh minh họa bối cảnh, không thể hiện cầu thủ trong kết quả phân tích.</p></div><footer><span>Cảm ơn thầy và các bạn · Hỏi & đáp</span><span>35</span></footer></section></html>
