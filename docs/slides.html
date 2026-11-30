@@ -533,10 +533,8 @@ section.slide.divider {
           <tr><th>Pipeline mô hình</th><th>Cấu hình sau tune</th><th>CV AP (Gốc)</th><th>CV AP (Tune)</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>DummyClassifier</code></td><td>Theo tỷ lệ lớp</td><td>0,1014</td><td>0,1014</td></tr>
           <tr><td><code>Baseline (age + OVR)</code></td><td>Chỉ 2 biến gốc</td><td>0,1173</td><td>0,1173</td></tr>
           <tr><td><code>Logistic Regression</code></td><td><code>C = 10.0</code></td><td>0,2037</td><td>0,2082</td></tr>
-          <tr><td><code>Gradient Boosting</code></td><td><code>lr = 0.05, depth = 2</code></td><td>0,2002</td><td>0,2137</td></tr>
           <tr class="hi"><td><b>Random Forest (Chốt)</b></td><td><b><code>depth = 8, leaf = 5</code></b></td><td>0,2117</td><td><b>0,2393</b></td></tr>
         </tbody>
       </table>
@@ -572,8 +570,8 @@ section.slide.divider {
     </div>
     <div class="col-5">
       <div class="kpi" style="border-top-color:#16a34a;">
-        <div class="num">0,223 – 0,253</div>
-        <div class="lbl">Test AP của 3 mô hình ML (Dummy: 0,103)</div>
+        <div class="num">0,223 – 0,232</div>
+        <div class="lbl">Test AP của 2 mô hình ML (Ngẫu nhiên: 0,103)</div>
       </div>
       <div class="card blue">
         <h3>Hiệu quả lọc danh sách (Random Forest)</h3>
@@ -654,8 +652,8 @@ section.slide.divider {
       <div class="card orange">
         <h3>Vì sao giải đấu áp đảo kỹ năng lẻ?</h3>
         <ul class="ppt-list">
-          <li>Xáo trộn <code>league_name</code> làm sụt <b>0,110 điểm AP</b> trên CV.</li>
-          <li>Tại <b>Ngoại hạng Anh</b>, <b>33,3%</b> cầu thủ U21 vượt ngưỡng kỳ vọng (nhiều giải khác chỉ 0–3%).</li>
+          <li>Xáo trộn <code>league_name</code> làm sụt <b>0,069 điểm AP</b> trên tập validation.</li>
+          <li>Các cầu thủ trẻ ở <b>Ngoại hạng Anh</b> thường được gán trần <code>potential</code> cao hơn mặt bằng chung.</li>
         </ul>
       </div>
       <div class="meme-zone">
@@ -1430,7 +1428,7 @@ section.slide.divider {
       <div class="card green">
         <h3>Bốn kết luận cốt lõi</h3>
         <ul class="ppt-list">
-          <li><b>Sàng lọc U21 (ML):</b> Đạt Test AP <b>0,223–0,253</b> (gấp >2 lần Dummy), Top 20 trúng <b>30%</b>; <code>league_name</code> ảnh hưởng mạnh nhất (EPL 33,3% vượt ngưỡng).</li>
+          <li><b>Sàng lọc U21 (ML):</b> Đạt Test AP <b>0,223–0,232</b> (gấp >2 lần ngẫu nhiên), Top 20 trúng <b>30%</b>; <code>league_name</code> ảnh hưởng mạnh nhất.</li>
           <li><b>Pressing & Đa năng:</b> <b>75,1%</b> ứng viên Pressing trụ vững Top 3 khi đổi trọng số; <code>CM</code> đá tốt <b>4,89 vai trò</b> (so với 1,86 ở <code>CB</code>).</li>
           <li><b>Quỹ lương CLB:</b> <b>34/55 CLB</b> giữ vững top 10% tiết kiệm nhất (như Lecce <b>0,46x</b>).</li>
           <li><b>Tiền lương cầu thủ:</b> Danh tiếng cộng thêm <b>8–20%</b>, còn chênh lệch Nội/Ngoại về sát <b>0%</b> sau điều chỉnh.</li>
