@@ -2,7 +2,6 @@
 
 > **Môn học:** CSC17104 – Programming for Data Science
 >
-> **Quy định:** Ghi nhận mọi lần sử dụng các công cụ AI (ChatGPT, Claude, Gemini, Copilot...) theo đúng yêu cầu liêm chính học thuật tại Mục 6 của đề cương đồ án.
 
 ---
 
@@ -27,15 +26,3 @@
 | 2026-11-30 | Dương Hoài Đức | Antigravity CLI (Gemini 4) | Hỏi cách viết hàm `run_cv` gom vòng lặp 5-fold CV trong `03_u21_potential.ipynb`, sửa lỗi lệnh xuất PDF và đồng bộ số liệu/biểu đồ lên slide. | Dùng gợi ý để gom vòng lặp CV cho gọn, sửa lỗi đường dẫn và cập nhật lại slide `docs/slides/slides.html` kèm `slides.pdf`. | Sửa lỗi, tối ưu hàm & đồng bộ slide |
 
 ---
-
-## Hướng dẫn cập nhật nhật ký cho các thành viên
-
-Mỗi khi bạn hỏi LLM về:
-1. **Giải thích khái niệm** (vd: Permutation Importance vs Feature Importance, Bootstrap Confidence Interval).
-2. **Giải thích thông báo lỗi hoặc warning** (vd: lỗi hội tụ của mô hình, shape mismatch).
-3. **Cú pháp hàm thư viện** (vd: cách viết ColumnTransformer trong scikit-learn).
-
-Hãy thêm một dòng vào bảng trên với:
-- **Công cụ:** Tên công cụ bạn đã hỏi.
-- **Prompt:** Nội dung bạn đã hỏi.
-- **Cách sử dụng:** Tóm tắt bạn đã áp dụng câu trả lời đó như thế nào vào code hoặc hiểu bài ra sao.
