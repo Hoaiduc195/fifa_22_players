@@ -60,6 +60,7 @@ def outlier_summary(df: pd.DataFrame, columns, z_threshold: float = 3.0) -> pd.D
             "column": col, "n": len(s), "min": s.min(), "q1": q1, "median": s.median(),
             "q3": q3, "max": s.max(), "fence_low": low, "fence_high": high,
             "iqr_out": int(((s < low) | (s > high)).sum()),
+            "iqr_low": int((s < low).sum()), "iqr_high": int((s > high).sum()),
             "iqr_out_%": round(((s < low) | (s > high)).mean() * 100, 2),
             "z_out": int((z.abs() > z_threshold).sum()), "skew": round(s.skew(), 2),
         })
