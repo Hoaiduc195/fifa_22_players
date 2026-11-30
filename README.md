@@ -82,16 +82,20 @@ fifa_22_players/
 │   ├── __init__.py
 │   └── utils.py                        # Logging, table validation, and summary helpers
 ├── notebooks/
-│   ├── 001_data_collection.ipynb       # Data provenance, collection, and storage verification
-│   └── 002_data_exploration.ipynb      # Exploratory data analysis (EDA) and quality audit
-└── slides.pdf                          # Presentation slides (added for final submission)
+│   ├── 001_data_collection.ipynb            # Data provenance, collection, and storage verification
+│   ├── 002_data_exploration.ipynb           # Exploratory data analysis (EDA) and quality audit
+│   ├── 003_q1_u21.ipynb                     # Q1 (ML): Scouting high-potential U21 wonderkids
+│   ├── 004_q4_pressing.ipynb                # Q4: Player profiles for high-intensity pressing
+│   ├── 005_q2_q3_squad_versatility.ipynb    # Q2 & Q3: Squad wage efficiency and positional versatility
+│   └── 006_q6_q7_wage_analysis.ipynb        # Q6 & Q7: International reputation and domestic/foreign wages
+└── slides.pdf                               # Presentation slides (added for final submission)
 ```
 
 ---
 
 ## Reproducing the Pipeline
 
-Follow these steps from the `fifa_22_players/` directory to reproduce the current data preparation notebooks:
+Follow these steps from the `fifa_22_players/` directory to reproduce the full project pipeline:
 
 ### 1. Set Up the Environment
 Create and activate the course Conda environment:
@@ -116,8 +120,10 @@ jupyter lab
 Execute the notebooks in order:
 1. **Data Collection & Provenance:** `notebooks/001_data_collection.ipynb` (verifies file integrity, source licenses, and download state).
 2. **Data Exploration (EDA):** `notebooks/002_data_exploration.ipynb` (examines distributions, missing values, wage floors, and initial relationships).
-
-The question-specific statistical and machine learning analyses will be added in a later revision.
+3. **Q1 — Scouting U21 Hidden Gems (ML):** `notebooks/003_q1_u21.ipynb` (leakage-free scikit-learn pipeline and cross-validated classification for U21 potential).
+4. **Q4 — High-Intensity Pressing Profiles:** `notebooks/004_q4_pressing.ipynb` (composite pressing index, peer-group comparison, and weighting sensitivity).
+5. **Q2 & Q3 — Squad Wage Efficiency & Positional Versatility:** `notebooks/005_q2_q3_squad_versatility.ipynb` (club wage efficiency modeling and multi-position drop-off analysis).
+6. **Q6 & Q7 — International Reputation & Domestic/Foreign Wages:** `notebooks/006_q6_q7_wage_analysis.ipynb` (confounder-adjusted wage comparisons and robustness checks).
 
 ---
 
