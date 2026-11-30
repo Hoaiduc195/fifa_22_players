@@ -1,126 +1,127 @@
 # FIFA 22 Career Mode: Player Profiles and Squad Building
 
-**Course:** CSC17104 — Programming for Data Science
+**Course:** CSC17104 — Programming for Data Science  
+**Institution:** Faculty of Information Technology, University of Science, VNU-HCM  
 
-**Institution:** Faculty of Information Technology, University of Science, VNU-HCM
+---
 
-**Project status:** In progress; dataset approval, team details, license, and final questions must be confirmed by the group.
+## Overview
 
-## Project overview
+This repository contains our end-to-end data science project analyzing player ratings, financial indicators, and skill profiles in **FIFA 22** (EA Sports). 
 
-This project explores player ratings and profile data in FIFA 22. The group is currently reviewing possible directions; the project scope and research questions have not been finalized. The dataset contains game-assigned ratings and profile information, not match outcomes, so findings will describe FIFA/SoFIFA data rather than real-world player performance or transfer value.
+The project covers six research questions in FIFA 22 Career Mode. We look at U21 player potential, club wage budgets, positional versatility, pressing, and how wages vary by international reputation and domestic or foreign player status.
 
-## Team
+---
 
-Responsibilities will be filled in after the group agrees on task ownership.
+## Team & Work Allocation
 
-| Student ID | Name | Responsibilities |
-|---|---|---|
-| 24120040 | Dương Hoài Đức | `[To be agreed]` |
-| 24120237 | Nguyễn Đình Tuấn | `[To be agreed]` |
-| 24120230 | Dương Danh Toàn | `[To be agreed]` |
+| Student ID | Full Name | Member | Assigned Questions |
+|:---:|---|:---:|---|
+| **24120040** | **Dương Hoài Đức** | Thành viên A | Predicting high-potential U21 wonderkids<br>Profiling players for high-intensity pressing tactics |
+| **24120237** | **Nguyễn Đình Tuấn** | Thành viên B | Squad quality vs. wage bill efficiency<br>Positional versatility across tactical roles |
+| **24120230** | **Dương Danh Toàn** | Thành viên C | Domestic vs. foreign player wages<br>International reputation and wages |
+
+---
 
 ## Dataset
 
-| Item | Details |
-|---|---|
-| Dataset | FIFA 22 Complete Player Dataset |
-| Kaggle page | [stefanoleone992/fifa-22-complete-player-dataset](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset) |
-| File used | `players_22.csv` |
-| Publisher | Stefano Leone; the dataset is described as sourced from SoFIFA. Confirm the collection details against the Kaggle metadata before submission. |
-| Preliminary dimensions | A preliminary check reports 19,239 rows and 110 columns. Recalculate and record the final dimensions in `01_collection_exploration.ipynb`. |
-| License | `[Verify the exact license and attribution requirements on the Kaggle page before submission.]` |
-| Instructor approval | `[Pending / Approved on YYYY-MM-DD]` |
+* **Source:** [FIFA 22 Complete Player Dataset on Kaggle](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset) by Stefano Leone, scraped directly from [SoFIFA](https://sofifa.com).
+* **Scale:** 19,239 player records and 110 attributes.
+* **License:** **CC0: Public Domain** (free for academic and educational exploration).
+* **Primary Key:** `sofifa_id` (unique player ID).
+* **Data Nature:** All attributes and finances (`value_eur`, `wage_eur`) are simulated in-game numbers designed for gameplay balance, not real-life match events or official contracts.
 
-The Kaggle download can include files for multiple editions and female-player data. The current analysis file is `players_22.csv`; treat the other files as out of scope unless the group agrees to include them and documents the expanded time coverage. Do not make cross-edition claims just because additional files are present locally. Record the download date, what one row represents, collection method, population, time coverage, and known limitations in the collection notebook.
+---
 
-### Data considerations
+## Research Questions
 
-- Player ratings, `value_eur`, and `wage_eur` are FIFA/SoFIFA values, not match statistics or real transfer and contract records.
-- A preliminary data review found many `wage_eur` values at the €500 floor. Recheck the rate before wage analysis and explain how the group handles it.
-- Some outfield skill fields are structurally missing for goalkeepers. Analyze goalkeeper fields separately instead of dropping all rows with any missing value.
-- Position-rating columns may contain strings such as `89+3`. Document and validate the parsing rule before using them.
-- Keep the downloaded CSV unchanged in `data/raw/`. The repository ignores raw and processed data files; do not commit large data files.
+### Scouting U21 Hidden Gems
+* **Focus:** Build a leakage-free classification pipeline to predict which U21 players possess exceptionally high future potential relative to their current age and baseline overall rating.
+* **Lead:** Dương Hoài Đức (Thành viên A)
 
-## Research questions
+### Squad Quality vs. Wage Efficiency
+* **Focus:** Aggregate composite team quality metrics against total wage expenditures to discover which clubs punch well above their financial weight in Career Mode.
+* **Lead:** Nguyễn Đình Tuấn (Thành viên B)
 
-The group has not finalized its research questions or ownership yet. This section will be completed after team discussion, initial data exploration, and instructor approval. The final project will meet the required question count and include at least one ML question.
+### Positional Versatility and Rating Drop-offs
+* **Focus:** Reshape multi-position ratings to measure how comfortably players can adapt to secondary tactical roles without suffering significant performance penalties.
+* **Lead:** Nguyễn Đình Tuấn (Thành viên B)
 
-## Related public analyses
+### Optimal Profiles for High-Intensity Pressing
+* **Focus:** Construct a composite pressing index (stamina, aggression, sprint speed, acceleration) to pinpoint players best equipped to sustain high-tempo pressure across different positions.
+* **Lead:** Dương Hoài Đức (Thành viên A)
 
-The dataset is widely used. The group must add any other notebooks or analyses found during its own search and explain how the final questions and methods differ.
+### The Cost of International Reputation
+* **Focus:** Investigate whether higher international reputation tiers command an unjustified wage premium once we control for player age, position, league level, and actual in-game ability.
+* **Lead:** Dương Danh Toàn (Thành viên C)
 
-- [FIFA 22 Data Analysis — GitHub](https://github.com/vikrampande7/FIFA22-DataAnalysis): covers player rankings, age and performance, nationalities, positions, club summaries, and value prediction.
-- [FIFA 22 analysis using SQL and Python — Kaggle](https://www.kaggle.com/code/mayuriawati/fifa-22-analysis-using-sql-and-python): another public analysis of the player dataset.
+### Domestic vs. Foreign Player Wage Dynamics
+* **Focus:** Combine external nationality-to-league data to assess whether foreign recruits face systemic wage differences compared to equivalent domestic players in the same league.
+* **Lead:** Dương Danh Toàn (Thành viên C)
 
-The group will document how its finalized questions and methods differ from related public work. Cite any reused idea, code, or figure; do not reuse another analysis without attribution.
+Implementation tasks and acceptance criteria are in [`docs/handoff/handoff_question_implementation.md`](docs/handoff/handoff_question_implementation.md).
 
-## Key findings
+---
 
-Complete this section only after the group reruns the analysis and verifies the results. Do not copy preliminary feasibility-check numbers as final findings.
-
-- **Finding 1:** `[Add a result with a specific number and its meaning.]`
-- **Finding 2:** `[Add a result with a specific number and its meaning.]`
-- **Finding 3:** `[Add a result with a specific number and its meaning.]`
-- **Most surprising finding:** `[Explain why it was surprising.]`
-
-## Repository structure
+## Project Structure
 
 ```text
 fifa_22_players/
-├── README.md
-├── environment.yml
-├── LLM_USAGE.md
-├── .gitignore
+├── README.md                           # Project overview, team allocation, and reproduction guide
+├── environment.yml                     # Conda virtual environment configuration (min_ds-env)
+├── LLM_USAGE.md                        # Academic integrity log for LLM/AI assistance
+├── .gitignore                          # Excludes raw data and temporary build files
 ├── docs/
+│   ├── CSC17104_2026_Final_Project.pdf # Course syllabus and deliverable guidelines
+│   ├── questions.md                    # Research question notes, including initial proposals
+│   └── handoff/                        # Internal team handoffs and checklists
 ├── data/
-│   ├── raw/                 # players_22.csv (download locally; not committed)
-│   └── processed/           # Derived data files (not committed if large)
-├── src/                     # Reusable code
+│   ├── raw/                            # players_22.csv (downloaded locally, not committed)
+│   └── processed/                      # Intermediate data and lookup tables
+├── src/                                # Reusable Python utility modules
 │   ├── __init__.py
-│   └── utils.py
+│   └── utils.py                        # Logging, table validation, and summary helpers
 ├── notebooks/
-│   ├── 01_collection_exploration.ipynb
-│   ├── 02_analysis.ipynb    # Split by question if it becomes too large
-│   └── 03_ml_question.ipynb
-└── slides.pdf               # Add before submission
+│   ├── 001_data_collection.ipynb       # Data provenance, collection, and storage verification
+│   └── 002_data_exploration.ipynb      # Exploratory data analysis (EDA) and quality audit
+└── slides.pdf                          # Presentation slides (added for final submission)
 ```
 
-## Reproducing the project
+---
 
-Run these commands from the `fifa_22_players/` directory.
+## Reproducing the Pipeline
 
-1. Create the Conda environment if needed, then activate it:
+Follow these steps from the `fifa_22_players/` directory to reproduce the current data preparation notebooks:
 
-   ```bash
-   conda env create -f environment.yml
-   conda activate min_ds-env
-   ```
+### 1. Set Up the Environment
+Create and activate the course Conda environment:
+```bash
+conda env create -f environment.yml
+conda activate min_ds-env
+```
+*(If you already have `min_ds-env` installed from previous course labs, simply run `conda activate min_ds-env`).*
 
-   If you already created `min_ds-env` for the course from the same environment file, skip the create command and activate the existing environment.
+### 2. Prepare the Raw Data
+Download `players_22.csv` from [Kaggle](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset) and place it under the raw data folder:
+```text
+fifa_22_players/data/raw/players_22.csv
+```
+The raw file is roughly 13.6 MB and contains 19,239 rows. Do not modify or rename this file.
 
-2. Download `players_22.csv` from the [Kaggle dataset page](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset) and place it at:
+### 3. Run the Pipeline
+Launch JupyterLab:
+```bash
+jupyter lab
+```
+Execute the notebooks in order:
+1. **Data Collection & Provenance:** `notebooks/001_data_collection.ipynb` (verifies file integrity, source licenses, and download state).
+2. **Data Exploration (EDA):** `notebooks/002_data_exploration.ipynb` (examines distributions, missing values, wage floors, and initial relationships).
 
-   ```text
-   data/raw/players_22.csv
-   ```
+The question-specific statistical and machine learning analyses will be added in a later revision.
 
-   The raw file is ignored by Git and should not be committed.
+---
 
-3. Start JupyterLab:
+## Academic Integrity & LLM Usage
 
-   ```bash
-   jupyter lab
-   ```
-
-4. Run notebooks in order:
-
-   1. `notebooks/01_collection_exploration.ipynb`
-   2. `notebooks/02_analysis.ipynb` (or the per-question analysis notebooks, if split)
-   3. `notebooks/03_ml_question.ipynb`
-
-## Presentation and academic integrity
-
-The group presentation is 15 minutes, followed by 10 minutes of Q&A. Every member presents their own questions and should be prepared to explain any part of the project.
-
-LLM tools may be used as tutors for concepts, errors, or library functions. Record significant use in [`LLM_USAGE.md`](LLM_USAGE.md): tool, prompt or task, and how the response was checked or adapted. The group must understand and be able to explain every submitted analysis and code section.
+* The team used AI tools to discuss technical concepts, review and draft documentation, and help write and refine notebook code.
+* Major AI prompts and their adaptations are systematically logged in [`LLM_USAGE.md`](LLM_USAGE.md) in accordance with the course's academic integrity policy.
