@@ -1216,7 +1216,7 @@ section.slide.divider {
     <div class="arrow">&rarr;</div>
     <div class="flow-step"><b>2. Bỏ cột trùng</b><span>Gom 27 cột đối xứng về <b>10 vai trò sân</b></span></div>
     <div class="arrow">&rarr;</div>
-    <div class="flow-step"><b>3. Reshape dài (D2)</b><span>Tìm <code>best_rating</code> mỗi cầu thủ</span></div>
+    <div class="flow-step"><b>3. Đưa về dạng dài (D2)</b><span>Tìm <code>best_rating</code> mỗi cầu thủ</span></div>
     <div class="arrow">&rarr;</div>
     <div class="flow-step" style="border-color:#16a34a;"><b>4. Đếm vai trò (D3)</b><span>Cách đỉnh <b>&le; 2 điểm</b> (thử thêm 1 và 3)</span></div>
   </div>
@@ -1318,7 +1318,7 @@ section.slide.divider {
     </div>
     <div class="col-5">
       <div class="card green">
-        <h3>Xu hướng chính (KTC 95%)</h3>
+        <h3>Xu hướng chính (Khoảng tin cậy 95%)</h3>
         <ul class="ppt-list">
           <li>Nhóm tuổi sung sức (<b>23–30</b>) và <b>Overall trung bình–khá</b> có số vai trò đá được nhiều hơn nhẹ so với nhóm quá trẻ hoặc cầu thủ chuyên biệt đỉnh cao.</li>
         </ul>
@@ -1386,7 +1386,7 @@ section.slide.divider {
     <div class="arrow">&rarr;</div>
     <div class="flow-step"><b>2. Gộp nhóm 3+</b><span>Gộp mức 3–5 (mức 5 chỉ có 8)</span></div>
     <div class="arrow">&rarr;</div>
-    <div class="flow-step"><b>3. OLS (HC3)</b><span><code>log1p(wage_eur)</code> (R&sup2;=0,908)</span></div>
+    <div class="flow-step"><b>3. Hồi quy log(lương)</b><span><code>log1p(wage_eur)</code> (R&sup2;=0,908)</span></div>
     <div class="arrow">&rarr;</div>
     <div class="flow-step" style="border-color:#16a34a;"><b>4. Kiểm tra (D6)</b><span>Bỏ sàn €500 & đổi mã hóa OVR</span></div>
   </div>
@@ -1425,10 +1425,10 @@ section.slide.divider {
     </div>
     <div class="col-5">
       <div class="card blue">
-        <h3>Mô hình kiểm soát (n = 19.178)</h3>
+        <h3>Cách tính (n = 19.178)</h3>
         <ul class="ppt-list">
           <li>Gộp mức 3–5 thành <b>3+</b> (mức 5 chỉ có 8 người).</li>
-          <li>Hồi quy <code>log1p(wage_eur)</code> kiểm soát tuổi, tuổi&sup2;, từng bậc <code>overall</code>, vị trí và giải đấu (HC3).</li>
+          <li>Hồi quy <code>log1p(wage_eur)</code> giữ cố định tuổi, tuổi&sup2;, từng mức <code>overall</code>, vị trí và giải đấu.</li>
         </ul>
       </div>
       <div class="card green">
@@ -1465,15 +1465,15 @@ section.slide.divider {
     </div>
     <div class="col-5">
       <div class="card green">
-        <h3>Mô hình chính: Overall dạng bậc rời rạc</h3>
+        <h3>Cách 1 (Chính): So đúng từng mức Overall</h3>
         <ul class="ppt-list" style="font-size:18px;">
-          <li>So đúng cùng điểm <code>overall</code>: chênh lệch <b>+8%</b> (mức 2) và <b>+20%</b> (mức 3+), giữ nguyên khi bỏ lương sàn €500.</li>
+          <li>So các cầu thủ có cùng điểm <code>overall</code>: chênh lệch <b>+8%</b> (mức 2) và <b>+20%</b> (mức 3+), giữ nguyên khi bỏ nhóm lương €500.</li>
         </ul>
       </div>
       <div class="card red">
-        <h3>Biến thể: Overall bậc hai liên tục</h3>
+        <h3>Cách 2 (Thử đổi): Dùng overall + overall&sup2;</h3>
         <ul class="ppt-list" style="font-size:18px;">
-          <li>Dùng <code>overall + overall&sup2;</code> làm hệ số <b>đổi dấu</b> do đường cong bậc hai khớp kém ở vùng OVR 80–90.</li>
+          <li>Đổi sang đường cong bậc hai làm hệ số <b>đổi dấu</b> vì đường cong này không bám sát nhóm OVR 80–90.</li>
         </ul>
       </div>
     </div>
@@ -1535,7 +1535,7 @@ section.slide.divider {
     <div class="arrow">&rarr;</div>
     <div class="flow-step"><b>3. Lọc giải đơn (D3)</b><span><b>18.130</b> người (gắn Nội/Ngoại)</span></div>
     <div class="arrow">&rarr;</div>
-    <div class="flow-step" style="border-color:#16a34a;"><b>4. OLS & 4 biến thể</b><span>Kiểm soát nhiễu & KTC 95%</span></div>
+    <div class="flow-step" style="border-color:#16a34a;"><b>4. Hồi quy & kiểm tra</b><span>So cầu thủ cùng điều kiện</span></div>
   </div>
   <div class="row">
     <div class="col-7">
@@ -1583,10 +1583,10 @@ section.slide.divider {
         </ul>
       </div>
       <div class="card green">
-        <h3>Kết quả kiểm soát nhiễu</h3>
+        <h3>Kết quả khi so cầu thủ tương đương</h3>
         <ul class="ppt-list">
           <li>Lệch thô <b>+113,4%</b> do các CLB lớn mua nhiều ngoại binh OVR cao.</li>
-          <li>Cùng giải, tuổi, vị trí, OVR: chỉ lệch <b>+0,3%</b> (KTC 95%: <b>&minus;1,2% đến +1,7%</b>).</li>
+          <li>Cùng giải, tuổi, vị trí, OVR: chỉ lệch <b>+0,3%</b> (khoảng tin cậy 95%: <b>&minus;1,2% đến +1,7%</b>).</li>
         </ul>
       </div>
     </div>
@@ -1619,7 +1619,7 @@ section.slide.divider {
         <h3>Các biến thể đã thử (D6)</h3>
         <ul class="ppt-list" style="font-size:18px;">
           <li>Bỏ nhóm lương sàn €500; đổi cách mã hóa <code>overall</code>; gộp vùng UK; thêm giải đa quốc gia.</li>
-          <li>Tất cả đều nằm từ <b>&minus;0,4% đến +1,4%</b> và KTC 95% đều chứa 0.</li>
+          <li>Tất cả đều nằm từ <b>&minus;0,4% đến +1,4%</b> và khoảng tin cậy 95% đều chứa 0.</li>
         </ul>
       </div>
       <div class="card orange">
@@ -1643,7 +1643,7 @@ section.slide.divider {
 <div class="topbar">
   <div class="topbar-left">
     <span class="tag">TỔNG HỢP HAI CÂU TIỀN LƯƠNG</span>
-    <h2>Vai trò của kiểm soát biến nhiễu (D4) khi đọc lương FIFA 22</h2>
+    <h2>Vì sao phải so cầu thủ tương đương khi đọc lương FIFA 22</h2>
   </div>
 </div>
 <div class="body">
@@ -1655,9 +1655,9 @@ section.slide.divider {
         </thead>
         <tbody>
           <tr><td><b>Chênh lệch thô</b></td><td>Rất lớn ở nhóm 3–5 sao</td><td><b>+113,4%</b> nghiêng về ngoại binh</td></tr>
-          <tr><td><b>Nhiễu chính</b></td><td>Sao nổi tiếng thường có OVR cao</td><td>CLB giàu gom ngoại binh OVR cao</td></tr>
+          <tr><td><b>Nguyên nhân lệch</b></td><td>Sao nổi tiếng thường có OVR cao</td><td>CLB giàu gom ngoại binh OVR cao</td></tr>
           <tr class="hi"><td><b>Sau điều chỉnh</b></td><td><b>+8%</b> (mức 2) & <b>+20%</b> (mức 3+)</td><td><b>+0,3%</b> [&minus;1,2%, +1,7%] (gần 0)</td></tr>
-          <tr><td><b>Hàm ý trong game</b></td><td>Có phụ phí tên tuổi</td><td>Không phân biệt quốc tịch</td></tr>
+          <tr><td><b>Ý nghĩa trong game</b></td><td>Có phụ phí tên tuổi</td><td>Không phân biệt quốc tịch</td></tr>
         </tbody>
       </table>
     </div>
@@ -1700,7 +1700,7 @@ section.slide.divider {
       </div>
       <div class="card blue" style="padding:14px 20px;">
         <ul class="ppt-list" style="font-size:18px;">
-          <li><b>Hướng mở rộng:</b> Ghép nhiều mùa <code>players_15..22.csv</code> theo <code>sofifa_id</code> (chia GroupSplit) để kiểm tra đà tăng <code>overall</code> thực tế qua các năm.</li>
+          <li><b>Hướng mở rộng:</b> Ghép nhiều mùa <code>players_15..22.csv</code> theo <code>sofifa_id</code> (chia theo từng cầu thủ) để kiểm tra đà tăng <code>overall</code> thực tế qua các năm.</li>
         </ul>
       </div>
     </div>
@@ -1731,7 +1731,7 @@ section.slide.divider {
       <div class="card" style="background:rgba(255,255,255,0.95); color:#1e293b; padding:14px 18px;">
         <p style="font-size:13px; margin:0 0 8px;"><b>Dữ liệu:</b> Stefano Leone, <i>FIFA 22 Complete Player Dataset</i> (Kaggle, CC0). <b>Nguồn ảnh mở (Wikimedia Commons):</b></p>
         <ul style="columns:2; font-size:11.8px; line-height:1.4; margin:0; padding-left:18px;">
-          <li><b>José Mourinho:</b> Hilmi Hacaloğlu (Public domain)</li><li><b>Pep Guardiola:</b> Богдан Заяц (CC BY-SA 3.0)</li><li><b>Carlo Ancelotti:</b> Светлана Бекетова (CC BY-SA 3.0)</li><li><b>Lamine Yamal:</b> Biso (CC BY 4.0)</li><li><b>Jude Bellingham:</b> Barcex (CC BY-SA 4.0)</li><li><b>Erling Haaland:</b> Jacek Stanislawek (CC BY-SA 4.0)</li><li><b>Kylian Mbappé:</b> Bryan Berlin (CC BY-SA 4.0)</li><li><b>N'Golo Kanté:</b> Brian Minkoff-London Pixels (CC BY-SA 4.0)</li><li><b>Harry Maguire:</b> Ardfern (CC BY-SA 4.0)</li><li><b>Antony:</b> Ardfern (CC BY-SA 4.0)</li><li><b>Eduardo Camavinga:</b> Plyd (CC BY-SA 4.0)</li><li><b>Marcos Alonso:</b> Brian Minkoff- London Pixels (CC BY-SA 4.0)</li><li><b>Zlatan Ibrahimović:</b> Original:  Ardfern
+          <li><b>Jude Bellingham:</b> Barcex (CC BY-SA 4.0)</li><li><b>Erling Haaland:</b> Jacek Stanislawek (CC BY-SA 4.0)</li><li><b>Kylian Mbappé:</b> Bryan Berlin (CC BY-SA 4.0)</li><li><b>N'Golo Kanté:</b> Brian Minkoff-London Pixels (CC BY-SA 4.0)</li><li><b>Harry Maguire:</b> Ardfern (CC BY-SA 4.0)</li><li><b>Antony:</b> Ardfern (CC BY-SA 4.0)</li><li><b>Eduardo Camavinga:</b> Plyd (CC BY-SA 4.0)</li><li><b>Marcos Alonso:</b> Brian Minkoff- London Pixels (CC BY-SA 4.0)</li><li><b>Zlatan Ibrahimović:</b> Original:  Ardfern
 Derivative work:  Danye (CC BY-SA 4.0)</li><li><b>Son Heung-min:</b> Ujishadow (CC BY-SA 4.0)</li><li><b>Jack Grealish:</b> Steffen Prößdorf (CC BY-SA 4.0)</li><li><b>Lionel Messi:</b> Hossein Zohrevand (CC BY 4.0)</li><li><b>Cristiano Ronaldo:</b> Анна Нэсси (CC BY-SA 3.0)</li>
         </ul>
       </div>
