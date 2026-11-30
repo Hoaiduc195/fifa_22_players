@@ -338,15 +338,15 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>01 / 31</span>
+      <span>01 / 33</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">DỮ LIỆU NGHIÊN CỨU</span>
-    <h2>FIFA 22 Complete Player Dataset (SoFIFA / Kaggle)</h2>
+    <span class="tag">3.1 · THU THẬP DỮ LIỆU</span>
+    <h2>Bộ dữ liệu FIFA 22 từ SoFIFA / Kaggle</h2>
   </div>
   <div class="owner-badge">Giấy phép: CC0</div>
 </div>
@@ -354,16 +354,16 @@ section.slide.divider {
   <div class="kpi-grid">
     <div class="kpi"><div class="num">19.239</div><div class="lbl">Cầu thủ (sofifa_id duy nhất)</div></div>
     <div class="kpi" style="border-top-color:#16a34a;"><div class="num">110 cột</div><div class="lbl">Chỉ số, vị trí, CLB & hợp đồng</div></div>
-    <div class="kpi" style="border-top-color:#ea580c;"><div class="num">€500</div><div class="lbl">Mức lương sàn phổ biến ở giải nhỏ</div></div>
+    <div class="kpi" style="border-top-color:#ea580c;"><div class="num">13,6 MB</div><div class="lbl">File players_22.csv</div></div>
   </div>
   <div class="row">
     <div class="col-7">
       <div class="card blue">
-        <h3>Lưu ý trước khi phân tích</h3>
+        <h3>Nguồn dữ liệu & lý do nhóm chọn</h3>
         <ul class="ppt-list">
-          <li>Chỉ số và tiền lương là <b>dữ liệu mô phỏng trong game</b>, không phải thống kê ngoài đời.</li>
-          <li><b>Khuyết có cấu trúc:</b> Thủ môn khuyết 6 cột <code>pace..physic</code> &rarr; không dùng <code>dropna()</code>.</li>
-          <li>Điểm vị trí lưu dạng chuỗi (<code>89+3</code>) &rarr; cần tách phần điểm gốc.</li>
+          <li><b>Nguồn:</b> Stefano Leone cào tự động từ các trang hồ sơ cầu thủ trên SoFIFA thời điểm ra mắt FIFA 22, chia sẻ công khai theo giấy phép CC0.</li>
+          <li><b>Lý do chọn:</b> Cả nhóm đều chơi Career Mode nên quen thuộc ý nghĩa chỉ số và có thể kiểm tra kết quả bằng trực giác bóng đá.</li>
+          <li><b>Giới hạn gốc:</b> Chỉ số và tiền lương là dữ liệu mô phỏng trong game, không phản ánh hợp đồng hay phong độ ngoài đời thực.</li>
         </ul>
       </div>
     </div>
@@ -381,7 +381,84 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>02 / 31</span>
+      <span>02 / 33</span>
+    </div>
+    
+</section><section class="slide">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (1/2)</span>
+    <h2>100% dòng đều có ô thiếu nên không thể dropna() bừa</h2>
+  </div>
+</div>
+<div class="body">
+  <div class="row">
+    <div class="col-7">
+      <div class="chart-box">
+        <img src="charts/eda_missing.png" alt="Tỷ lệ giá trị thiếu theo cột">
+      </div>
+    </div>
+    <div class="col-5">
+      <div class="card blue">
+        <h3>Thiếu có quy luật, không phải lỗi ngẫu nhiên</h3>
+        <ul class="ppt-list">
+          <li><b>27/110 cột</b> có giá trị thiếu; <b>2.132 thủ môn</b> khuyết 6 cột <code>pace..physic</code> nên giữ nguyên bằng imputer thay vì xóa dòng.</li>
+          <li>Cầu thủ không lên tuyển thiếu cột ĐTQG; cầu thủ không cho mượn thiếu <code>club_loaned_from</code>.</li>
+        </ul>
+      </div>
+      <div class="card orange">
+        <h3>Cấu trúc 27 cột vị trí</h3>
+        <ul class="ppt-list" style="font-size:18px;">
+          <li>Lưu dạng chuỗi <code>89+3</code> và lặp lại nhiều cột đối xứng (<code>ls = st = rs</code>), thực chất chỉ có <b>11 cột khác nhau</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="footbar">
+      <span>CSC17104 – Programming for Data Science · FIFA 22</span>
+      <span>03 / 33</span>
+    </div>
+    
+</section><section class="slide">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (2/2)</span>
+    <h2>Lương lệch mạnh và bị kẹt sàn €500 ở nhiều giải nhỏ</h2>
+  </div>
+</div>
+<div class="body">
+  <div class="row">
+    <div class="col-7">
+      <div class="chart-box">
+        <img src="charts/eda_wage_floor.png" alt="Mức lương sàn €500 theo giải và overall">
+      </div>
+    </div>
+    <div class="col-5">
+      <div class="card red">
+        <h3>Bẫy lương sàn €500/tuần</h3>
+        <ul class="ppt-list">
+          <li><b>2.276 cầu thủ (11,9%)</b> nhận đúng mức sàn €500; <b>91%</b> mức lương là bội số của 500.</li>
+          <li>Các câu hỏi về lương phải dùng <code>log1p(wage_eur)</code> và kiểm tra lại kết quả khi bỏ nhóm €500.</li>
+        </ul>
+      </div>
+      <div class="card green" style="padding:14px 18px;">
+        <ul class="ppt-list" style="font-size:18px;">
+          <li><b>Quan hệ chính:</b> Lương tương quan <code>0,602</code> với <code>overall</code> ở thang gốc, tăng lên <b><code>0,783</code></b> ở thang log; nhóm U21 có <b>3.500</b> cầu thủ (91,6% dư địa tăng &ge; 10).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="footbar">
+      <span>CSC17104 – Programming for Data Science · FIFA 22</span>
+      <span>04 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -423,7 +500,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>03 / 31</span>
+      <span>05 / 33</span>
     </div>
     
 </section><section class="slide divider">
@@ -456,7 +533,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>04 / 31</span>
+      <span>06 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -504,7 +581,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>05 / 31</span>
+      <span>07 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -550,7 +627,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>06 / 31</span>
+      <span>08 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -588,7 +665,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>07 / 31</span>
+      <span>09 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -630,7 +707,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>08 / 31</span>
+      <span>10 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -669,7 +746,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>09 / 31</span>
+      <span>11 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -707,7 +784,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>10 / 31</span>
+      <span>12 / 33</span>
     </div>
     
 </section><section class="slide divider">
@@ -740,7 +817,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>11 / 31</span>
+      <span>13 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -782,7 +859,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>12 / 31</span>
+      <span>14 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -815,7 +892,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>13 / 31</span>
+      <span>15 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -852,7 +929,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>14 / 31</span>
+      <span>16 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -893,7 +970,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>15 / 31</span>
+      <span>17 / 33</span>
     </div>
     
 </section><section class="slide divider">
@@ -926,7 +1003,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>16 / 31</span>
+      <span>18 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -968,7 +1045,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>17 / 31</span>
+      <span>19 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1005,7 +1082,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>18 / 31</span>
+      <span>20 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1048,7 +1125,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>19 / 31</span>
+      <span>21 / 33</span>
     </div>
     
 </section><section class="slide divider">
@@ -1081,7 +1158,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>20 / 31</span>
+      <span>22 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1112,7 +1189,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>21 / 31</span>
+      <span>23 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1147,7 +1224,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>22 / 31</span>
+      <span>24 / 33</span>
     </div>
     
 </section><section class="slide divider">
@@ -1180,7 +1257,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>23 / 31</span>
+      <span>25 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1220,7 +1297,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>24 / 31</span>
+      <span>26 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1257,7 +1334,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>25 / 31</span>
+      <span>27 / 33</span>
     </div>
     
 </section><section class="slide divider">
@@ -1290,7 +1367,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>26 / 31</span>
+      <span>28 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1329,7 +1406,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>27 / 31</span>
+      <span>29 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1371,7 +1448,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>28 / 31</span>
+      <span>30 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1411,7 +1488,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>29 / 31</span>
+      <span>31 / 33</span>
     </div>
     
 </section><section class="slide">
@@ -1454,7 +1531,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>30 / 31</span>
+      <span>32 / 33</span>
     </div>
     
 </section><section class="slide divider">
@@ -1486,7 +1563,7 @@ Derivative work:  Danye (CC BY-SA 4.0)</li><li><b>Son Heung-min:</b> Ujishadow (
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>31 / 31</span>
+      <span>33 / 33</span>
     </div>
     
 </section>
