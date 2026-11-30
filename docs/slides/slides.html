@@ -155,6 +155,7 @@ ul.ppt-list li:last-child { margin-bottom: 0; }
 }
 .polaroid img {
   display: block;
+  margin: 0 auto;
   object-fit: cover;
   object-position: top center;
   border-radius: 3px;
@@ -229,6 +230,19 @@ table.ppt-table tr.hi td {
   max-width: 100%;
   max-height: 465px;
   object-fit: contain;
+}
+
+/* Transparent cutout stickers (no white box/border) */
+.sticker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.sticker img {
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.16));
 }
 
 /* KPI boxes */
@@ -327,7 +341,7 @@ section.slide.divider {
     <div class="col-5">
       <div class="meme-zone">
         <div class="polaroid tilt-r"><div class="tape"></div>
-          <img src="players/messi.jpg" width="320" height="290" alt="Lionel Messi">
+          <img src="players/messi.jpg" width="255" height="335" alt="Lionel Messi">
           <div class="cap">OVR 93 — Top 1 FIFA 22.</div>
         </div>
       </div>
@@ -338,7 +352,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>01 / 42</span>
+      <span>01 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -346,14 +360,14 @@ section.slide.divider {
 <div class="topbar">
   <div class="topbar-left">
     <span class="tag">GIỚI THIỆU NHÓM</span>
-    <h2>Thành viên &amp; Phân công thực hiện</h2>
+    <h2>Thành viên và Phân công thực hiện</h2>
   </div>
   <div class="owner-badge">3 thành viên · 6 câu hỏi</div>
 </div>
 <div class="body">
   <div class="kpi-grid">
     <div class="card blue">
-      <div style="font-size:14px;font-weight:800;color:#2563eb;letter-spacing:0.5px;">MSSV: 24120040 · @Hoaiduc195 · Tuyển trạch &amp; Thể lực</div>
+      <div style="font-size:14px;font-weight:800;color:#2563eb;letter-spacing:0.5px;">MSSV: 24120040 · @Hoaiduc195 · Tuyển trạch và Thể lực</div>
       <h3 style="margin-top:6px;">Dương Hoài Đức</h3>
       <ul class="ppt-list" style="margin-top:8px;font-size:18px;">
         <li><b>Câu 1 (ML):</b> Săn ngọc ẩn U21 có <code>potential</code> vượt kỳ vọng.</li>
@@ -361,7 +375,7 @@ section.slide.divider {
       </ul>
     </div>
     <div class="card green">
-      <div style="font-size:14px;font-weight:800;color:#16a34a;letter-spacing:0.5px;">MSSV: 24120237 · @tuan0306 · Tài chính &amp; Chiến thuật</div>
+      <div style="font-size:14px;font-weight:800;color:#16a34a;letter-spacing:0.5px;">MSSV: 24120237 · @tuan0306 · Tài chính và Chiến thuật</div>
       <h3 style="margin-top:6px;">Nguyễn Đình Tuấn</h3>
       <ul class="ppt-list" style="margin-top:8px;font-size:18px;">
         <li><b>Câu 3:</b> Soi CLB đá hay mà quỹ lương tiết kiệm.</li>
@@ -382,14 +396,14 @@ section.slide.divider {
       <div class="card" style="border-left:6px solid #1e3a5f;">
         <h3>Việc chung của cả ban huấn luyện</h3>
         <ul class="ppt-list" style="font-size:18px;">
-          <li><b>Thu thập &amp; Khám phá (01–02):</b> Kiểm tra 19.239 cầu thủ, 110 cột từ <code>players_22.csv</code> và bắt các "bẫy" dữ liệu trước khi phân tích.</li>
-          <li><b>Rà soát &amp; Trình bày:</b> Đối chiếu chéo số liệu 6 notebook và dựng bộ slide theo góc nhìn người chơi Career Mode.</li>
+          <li><b>Thu thập và Khám phá (01–02):</b> Kiểm tra 19.239 cầu thủ, 110 cột từ <code>players_22.csv</code> và bắt các "bẫy" dữ liệu trước khi phân tích.</li>
+          <li><b>Rà soát và Trình bày:</b> Đối chiếu chéo số liệu 6 notebook và dựng bộ slide theo góc nhìn người chơi Career Mode.</li>
         </ul>
       </div>
     </div>
     <div class="col-3">
-      <div class="chart-box" style="padding:6px;">
-        <img src="assets/scout_manager.jpg" alt="HLV cầm bảng tuyển trạch" style="max-height:155px;">
+      <div class="sticker">
+        <img src="assets/scout_manager.png" alt="HLV cầm bảng tuyển trạch" style="max-height:155px;">
       </div>
     </div>
   </div>
@@ -397,7 +411,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>02 / 42</span>
+      <span>02 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -412,13 +426,13 @@ section.slide.divider {
 <div class="body">
   <div class="kpi-grid">
     <div class="kpi"><div class="num">19.239</div><div class="lbl">Cầu thủ (sofifa_id duy nhất)</div></div>
-    <div class="kpi" style="border-top-color:#16a34a;"><div class="num">110 cột</div><div class="lbl">Chỉ số, vị trí, CLB & hợp đồng</div></div>
+    <div class="kpi" style="border-top-color:#16a34a;"><div class="num">110 cột</div><div class="lbl">Chỉ số, vị trí, CLB và hợp đồng</div></div>
     <div class="kpi" style="border-top-color:#ea580c;"><div class="num">13,6 MB</div><div class="lbl">File players_22.csv</div></div>
   </div>
   <div class="row">
     <div class="col-7">
       <div class="card blue">
-        <h3>Nguồn dữ liệu & lý do nhóm chọn</h3>
+        <h3>Nguồn dữ liệu và lý do nhóm chọn</h3>
         <ul class="ppt-list">
           <li><b>Nguồn:</b> Stefano Leone cào tự động từ các trang hồ sơ cầu thủ trên SoFIFA thời điểm ra mắt FIFA 22, chia sẻ công khai theo giấy phép CC0.</li>
           <li><b>Lý do chọn:</b> Cả nhóm đều chơi Career Mode nên quen thuộc ý nghĩa chỉ số và có thể kiểm tra kết quả bằng trực giác bóng đá.</li>
@@ -429,8 +443,8 @@ section.slide.divider {
     <div class="col-5">
       <div class="meme-zone">
         <div class="polaroid tilt-r"><div class="tape"></div>
-          <img src="players/antony.jpg" width="235" height="235" alt="Antony">
-          <div class="cap">Prime FIFA 22.</div>
+          <img src="players/mbappe.jpg" width="175" height="255" alt="Kylian Mbappé">
+          <div class="cap">Gương mặt bìa FIFA 22.</div>
         </div>
       </div>
     </div>
@@ -440,63 +454,17 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>03 / 42</span>
+      <span>03 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (1/5)</span>
-    <h2>Mở file ra soi: dữ liệu sạch nhưng có vài "cú lừa" cho người mới</h2>
+    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (1/4)</span>
+    <h2>Soi 19.239 cầu thủ: thiếu có quy luật và "cú lừa" từ thủ môn</h2>
   </div>
-  <div class="owner-badge">19.239 cầu thủ · 110 cột</div>
-</div>
-<div class="body">
-  <div class="kpi-grid">
-    <div class="kpi"><div class="num">44 + 16</div><div class="lbl">Cột số (int64 + float64)</div></div>
-    <div class="kpi" style="border-top-color:#16a34a;"><div class="num">50</div><div class="lbl">Cột chữ / phân loại (object)</div></div>
-    <div class="kpi" style="border-top-color:#ea580c;"><div class="num">0</div><div class="lbl">Giá trị rác (-1, 999, ?, unknown)</div></div>
-  </div>
-  <div class="row">
-    <div class="col-4">
-      <div class="card blue">
-        <h3>Cú lừa từ 2.132 thủ môn</h3>
-        <ul class="ppt-list" style="font-size:18px;">
-          <li><code>sofifa_id</code> duy nhất, không trùng ai.</li>
-          <li>Nếu gộp cả thủ môn vào tính thể lực, <code>power_stamina</code> báo <b>1.068</b> ngoại lệ thì <b>1.066</b> là thủ môn (vì đứng gôn ít chạy!).</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col-5">
-      <div class="card orange">
-        <h3>27 cột vị trí &amp; tên giải lệch pha</h3>
-        <ul class="ppt-list" style="font-size:18px;">
-          <li><b>27 cột vị trí</b> ghi kiểu <code>89+3</code> (0 lỗi), thực ra chỉ có <b>11 cột khác nhau</b> do cánh trái = cánh phải.</li>
-          <li><b>55 giải, 163 quốc tịch:</b> 7 tên giải chưa khớp tên nước; <code>player_tags</code> dư 36 dấu cách cuối.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col-3">
-      <div class="chart-box" style="padding:8px;">
-        <img src="assets/tactics_board.jpg" alt="Bảng chiến thuật" style="max-height:220px;">
-      </div>
-    </div>
-  </div>
-</div>
-
-    <div class="footbar">
-      <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>04 / 42</span>
-    </div>
-    
-</section><section class="slide">
-
-<div class="topbar">
-  <div class="topbar-left">
-    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (2/5)</span>
-    <h2>100% dòng đều có ô thiếu nên không thể dropna() bừa</h2>
-  </div>
+  <div class="owner-badge">19.239 dòng · 110 cột</div>
 </div>
 <div class="body">
   <div class="row">
@@ -507,15 +475,17 @@ section.slide.divider {
     </div>
     <div class="col-5">
       <div class="card blue">
-        <h3>Thiếu có quy luật, không phải lỗi ngẫu nhiên</h3>
-        <ul class="ppt-list">
-          <li><b>27/110 cột</b> có giá trị thiếu; <b>2.132 thủ môn</b> khuyết 6 cột <code>pace..physic</code> nên giữ nguyên bằng imputer thay vì xóa dòng.</li>
-          <li>Cầu thủ không lên tuyển thiếu cột ĐTQG; cầu thủ không cho mượn thiếu <code>club_loaned_from</code>.</li>
+        <h3>Không có rác ẩn, thiếu đều có lý do</h3>
+        <ul class="ppt-list" style="font-size:18px;">
+          <li><code>sofifa_id</code> không trùng; <b>0</b> giá trị rác (<code>-1, 999, ?</code>).</li>
+          <li><b>27/110 cột</b> thiếu theo nghiệp vụ: <b>2.132 GK</b> thiếu 6 chỉ số thẻ, không lên tuyển thiếu cột ĐTQG &rarr; không <code>dropna()</code> bừa.</li>
         </ul>
       </div>
-      <div class="card green" style="padding:14px 18px;">
+      <div class="card orange">
+        <h3>Cẩn thận thủ môn và 27 cột vị trí</h3>
         <ul class="ppt-list" style="font-size:18px;">
-          <li><b>Hướng xử lý:</b> Chỉ lọc giá trị thiếu theo đúng các cột mà từng câu hỏi sử dụng, không xóa hàng loạt.</li>
+          <li>Gộp GK làm <code>power_stamina</code> báo <b>1.068</b> ngoại lệ thì <b>1.066</b> là GK.</li>
+          <li><b>27 cột vị trí</b> (<code>89+3</code>) thực chất chỉ có <b>11 cột khác nhau</b>; 7 tên giải chưa khớp tên nước.</li>
         </ul>
       </div>
     </div>
@@ -524,74 +494,37 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>05 / 42</span>
+      <span>04 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (3/5)</span>
-    <h2>Phân phối tuổi, overall gần chuẩn nhưng tiền lương lệch phải rất mạnh</h2>
+    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (2/4)</span>
+    <h2>Phân phối biến số và bẫy lương sàn €500/tuần ở nhiều giải nhỏ</h2>
   </div>
 </div>
 <div class="body">
   <div class="chart-box" style="padding:10px;">
-    <img src="charts/eda_distributions.png" alt="Phân phối overall, age, wage_eur và log10(wage_eur)" style="max-height:240px;">
+    <img src="charts/eda_distributions.png" alt="Phân phối overall, age, wage_eur và log10(wage_eur)" style="max-height:230px;">
   </div>
   <div class="row">
     <div class="col-6">
       <div class="card blue">
-        <h3>Chỉ số chuyên môn &amp; Độ tuổi</h3>
-        <ul class="ppt-list">
-          <li><code>overall</code> và <code>age</code> tập trung quanh 60–75 điểm và 20–28 tuổi, ít lệch.</li>
-          <li>Nhóm U21 có <b>3.500 cầu thủ</b>; 91,6% trong số đó có dư địa tăng (<code>potential - overall</code>) &ge; 10 điểm.</li>
+        <h3>Chỉ số sân và nhóm U21</h3>
+        <ul class="ppt-list" style="font-size:18px;">
+          <li><code>overall</code> và <code>age</code> tập trung gọn quanh 60–75 điểm và 20–28 tuổi, ít lệch.</li>
+          <li>Có <b>3.500 cầu thủ U21</b>; <b>91,6%</b> trong số đó còn dư địa tăng (<code>potential - overall</code>) &ge; 10 điểm.</li>
         </ul>
       </div>
     </div>
     <div class="col-6">
-      <div class="card orange">
-        <h3>Hệ quả từ phân phối lương lệch phải</h3>
-        <ul class="ppt-list">
-          <li><code>wage_eur</code> kéo đuôi dài về phía các siêu sao; biến đổi <code>log10</code> giúp phân phối cân đối hơn hẳn.</li>
-          <li>Các mô hình hồi quy/so sánh lương cần dùng thang log (<code>log1p</code>) thay vì trung bình số học thuần túy.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-    <div class="footbar">
-      <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>06 / 42</span>
-    </div>
-    
-</section><section class="slide">
-
-<div class="topbar">
-  <div class="topbar-left">
-    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (4/5)</span>
-    <h2>Lương bị kẹt sàn €500/tuần ở nhiều giải nhỏ</h2>
-  </div>
-</div>
-<div class="body">
-  <div class="row">
-    <div class="col-7">
-      <div class="chart-box">
-        <img src="charts/eda_wage_floor.png" alt="Mức lương sàn €500 theo giải và overall">
-      </div>
-    </div>
-    <div class="col-5">
       <div class="card red">
-        <h3>Bẫy lương sàn €500/tuần</h3>
-        <ul class="ppt-list">
-          <li><b>2.276 cầu thủ (11,9%)</b> nhận đúng mức sàn €500, không ai thấp hơn.</li>
-          <li><b>91%</b> mức lương trong dữ liệu là bội số của 500 (133 mức rời rạc).</li>
-        </ul>
-      </div>
-      <div class="card green" style="padding:14px 18px;">
+        <h3>Bẫy lương sàn €500 và thang log</h3>
         <ul class="ppt-list" style="font-size:18px;">
-          <li><b>Kiểm tra độ bền:</b> Mọi kết luận về lương (Câu hỏi 3, 5, 6) đều được kiểm chứng lại khi loại bỏ nhóm kẹt sàn €500.</li>
+          <li><b>2.276 cầu thủ (11,9%)</b> kẹt đúng mức sàn <b>€500/tuần</b>; <b>91%</b> mức lương là bội số của 500.</li>
+          <li>Lương lệch phải rất mạnh &rarr; phải dùng <code>log1p(wage_eur)</code> và kiểm tra lại khi bỏ nhóm €500.</li>
         </ul>
       </div>
     </div>
@@ -600,15 +533,15 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>07 / 42</span>
+      <span>05 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (5/5)</span>
-    <h2>Tương quan giữa các biến &amp; Quyết định cho 6 câu hỏi</h2>
+    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (3/4)</span>
+    <h2>Tương quan biến và 3 phát hiện chống "kết luận ngây thơ"</h2>
   </div>
 </div>
 <div class="body">
@@ -620,17 +553,22 @@ section.slide.divider {
     </div>
     <div class="col-6">
       <div class="card blue">
-        <h3>Các cặp tương quan nổi bật</h3>
-        <ul class="ppt-list">
-          <li><code>overall</code> &amp; <code>wage_eur</code>: tăng từ <code>0,602</code> (thang gốc) lên <b><code>0,783</code></b> ở thang log.</li>
-          <li><code>age</code> &amp; <code>(potential - overall)</code>: tương quan nghịch mạnh <b><code>r = -0,86</code></b>.</li>
-          <li><code>value_eur</code> &amp; <code>release_clause_eur</code>: <b><code>0,995</code></b> (gần như đồng tuyến tính).</li>
+        <h3>1. Nghịch lý Tuổi và Giá trị</h3>
+        <ul class="ppt-list" style="font-size:17.5px;">
+          <li>Tính riêng ngoài bảng, <code>age</code> và <code>log10(value_eur)</code> gần như bằng <b>0,04</b> (tưởng tuổi không ảnh hưởng giá), nhưng ở cùng <code>OVR 70–74</code>, nhóm 16–20t giá trung vị <b>€4,5M</b> vs 36+ chỉ <b>€375K</b> (12 lần!).</li>
         </ul>
       </div>
       <div class="card green">
-        <h3>Tổng kết bước tiền xử lý chung</h3>
-        <ul class="ppt-list" style="font-size:18px;">
-          <li>Tách thủ môn trước khi phân tích chỉ số sân; parse chuỗi <code>89+3</code> thành số; dùng <code>log1p(wage_eur)</code> và chuẩn hóa tên 7 giải lệch quốc gia.</li>
+        <h3>2. Dư địa rơi theo tuổi và Pressing lệch trọng số</h3>
+        <ul class="ppt-list" style="font-size:17.5px;">
+          <li><code>potential - overall</code> giảm từ <b>+14</b> về <b>0</b> ở tuổi 31 (<code>r = -0,86</code>); <code>OVR–log(wage)</code> tăng lên <b>0,783</b> (vs 0,602).</li>
+          <li>2 cột tốc độ tương quan <b>0,87</b>, thể lực–quyết liệt chỉ <b>0,41</b> &rarr; tốc độ đang chiếm 1/2 trọng số.</li>
+        </ul>
+      </div>
+      <div class="card orange">
+        <h3>3. Nhiễu ở Danh tiếng và Nội/Ngoại</h3>
+        <ul class="ppt-list" style="font-size:17.5px;">
+          <li>Danh tiếng 1&rarr;5 kéo OVR <code>65&rarr;91</code>; tỷ lệ nội binh Serie A <b>38%</b>, Premier League <b>40%</b> (trung vị 67%).</li>
         </ul>
       </div>
     </div>
@@ -639,7 +577,44 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>08 / 42</span>
+      <span>06 / 41</span>
+    </div>
+    
+</section><section class="slide">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="tag">3.2 · KHÁM PHÁ DỮ LIỆU (4/4)</span>
+    <h2>Tóm tắt phát hiện EDA và rủi ro nếu phân tích thô</h2>
+  </div>
+</div>
+<div class="body">
+  <div class="row">
+    <div class="col-9">
+      <table class="ppt-table" style="font-size:17px;">
+        <thead>
+          <tr><th>Phát hiện từ EDA</th><th>Rủi ro nếu phân tích ngây thơ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>potential - overall</code> rơi theo tuổi (<code>r = -0,86</code>); giá ăn theo <code>potential</code></td><td>U21 điểm cao toàn là sao nổi sẵn hoặc chỉ nhờ tuổi nhỏ</td></tr>
+          <tr><td>2 chỉ số tốc độ tương quan <code>0,87</code>; OVR cao đè OVR thấp</td><td>Cầu thủ chạy nhanh và sao 85+ chiếm trọn bảng xếp hạng</td></tr>
+          <tr><td>11,9% cầu thủ dính sàn €500; phân phối lương lệch phải mạnh</td><td>CLB ở giải nhỏ tự động đứng đầu nhóm "tiết kiệm"</td></tr>
+          <tr><td>27 cột vị trí thực chất là 11 vai trò (TB 1,66 nhãn/người)</td><td>Chỉ nhìn nhãn vị trí chính, bỏ sót cầu thủ đá được nhiều vai trò</td></tr>
+          <tr><td>Danh tiếng kéo OVR từ <code>65&rarr;91</code>; tỷ lệ nội binh lệch theo giải</td><td>So trung bình thô tưởng "fame"/ngoại binh ăn lương gấp bội</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-3">
+      <div class="sticker">
+        <img src="assets/scout_manager.png" alt="Chốt chiến lược từ EDA" style="max-height:330px;">
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="footbar">
+      <span>CSC17104 – Programming for Data Science · FIFA 22</span>
+      <span>07 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -668,11 +643,8 @@ section.slide.divider {
       </table>
     </div>
     <div class="col-4">
-      <div class="meme-zone">
-        <div class="polaroid tilt-l"><div class="tape"></div>
-          <img src="players/kante.jpg" width="275" height="255" alt="N'Golo Kanté">
-          <div class="cap">6 bài toán, 19.239 cầu thủ.</div>
-        </div>
+      <div class="sticker">
+        <img src="assets/tactics_board.png" alt="Tổng quan 6 bài toán" style="max-height:340px;">
       </div>
     </div>
   </div>
@@ -681,7 +653,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>09 / 42</span>
+      <span>08 / 41</span>
     </div>
     
 </section><section class="slide divider">
@@ -714,14 +686,14 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>10 / 42</span>
+      <span>09 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">CÂU 1 (ML) · NHÃN & CHỐNG RÒ RỈ</span>
+    <span class="tag">CÂU 1 (ML) · NHÃN và CHỐNG RÒ RỈ</span>
     <h2>Đi săn ngọc ẩn nhưng cấm tiệt "nhìn trộm đáp án" của EA!</h2>
   </div>
 </div>
@@ -752,13 +724,13 @@ section.slide.divider {
         <ul class="ppt-list" style="font-size:18px;">
           <li><b>Đáp án:</b> <code>potential</code> và biến suy ra.</li>
           <li><b>Giá tiền:</b> <code>value_eur</code>, <code>wage_eur</code>, phí giải phóng (EA tính từ <code>potential</code>!).</li>
-          <li><b>Danh tiếng &amp; ID:</b> sao danh tiếng, <code>real_face</code>, tên, CLB, <code>ls..gk</code>.</li>
+          <li><b>Danh tiếng và ID:</b> sao danh tiếng, <code>real_face</code>, tên, CLB, <code>ls..gk</code>.</li>
         </ul>
       </div>
     </div>
     <div class="col-3">
-      <div class="chart-box" style="padding:8px;">
-        <img src="assets/scout_manager.jpg" alt="Tuyển trạch viên soi chỉ số" style="max-height:230px;">
+      <div class="sticker">
+        <img src="assets/scout_manager.png" alt="Tuyển trạch viên soi chỉ số" style="max-height:230px;">
       </div>
     </div>
   </div>
@@ -767,14 +739,14 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>11 / 42</span>
+      <span>10 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">CÂU 1 (ML) · PIPELINE & 5-FOLD CV</span>
+    <span class="tag">CÂU 1 (ML) · PIPELINE và 5-FOLD CV</span>
     <h2>Thử 3 mô hình trên 2.800 cầu thủ: chọn bằng Average Precision, không lừa bằng Accuracy</h2>
   </div>
 </div>
@@ -791,7 +763,7 @@ section.slide.divider {
       </div>
       <div class="meme-zone" style="margin-top:4px;">
         <div class="polaroid tilt-l" style="padding:6px 6px 8px;">
-          <img src="players/bellingham.jpg" width="135" height="105" alt="Bellingham">
+          <img src="players/bellingham.jpg" width="110" height="160" alt="Bellingham">
           <div class="cap" style="font-size:14px;">Đoán trúng mới tính tiền!</div>
         </div>
       </div>
@@ -819,7 +791,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>12 / 42</span>
+      <span>11 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -857,7 +829,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>13 / 42</span>
+      <span>12 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -888,8 +860,8 @@ section.slide.divider {
     <div class="col-4">
       <div class="meme-zone">
         <div class="polaroid tilt-r"><div class="tape"></div>
-          <img src="players/antony.jpg" width="210" height="260" alt="Antony">
-          <div class="cap">Thiếu 0,12 điểm...</div>
+          <img src="players/camavinga.jpg" width="210" height="260" alt="Eduardo Camavinga">
+          <div class="cap">Săn ngọc U21 bằng RF (depth=8).</div>
         </div>
       </div>
     </div>
@@ -899,7 +871,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>14 / 42</span>
+      <span>13 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -927,8 +899,8 @@ section.slide.divider {
       </div>
       <div class="meme-zone">
         <div class="polaroid tilt-l"><div class="tape"></div>
-          <img src="players/maguire.jpg" width="180" height="195" alt="Harry Maguire">
-          <div class="cap">Uy tín Ngoại hạng.</div>
+          <img src="players/grealish.jpg" width="145" height="195" alt="Jack Grealish">
+          <div class="cap">Đá giải Anh auto cộng uy tín!</div>
         </div>
       </div>
     </div>
@@ -938,15 +910,15 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>15 / 42</span>
+      <span>14 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">CÂU 1 (ML) · PHÂN TÍCH LỖI & KẾT LUẬN</span>
-    <h2>Mô hình mạnh ở nhóm 17 tuổi, nhưng dễ bỏ sót tiền vệ giữa & giải nhỏ</h2>
+    <span class="tag">CÂU 1 (ML) · PHÂN TÍCH LỖI và KẾT LUẬN</span>
+    <h2>Mô hình mạnh ở nhóm 17 tuổi, nhưng dễ bỏ sót tiền vệ giữa và giải nhỏ</h2>
   </div>
 </div>
 <div class="body">
@@ -964,9 +936,11 @@ section.slide.divider {
           <li><b>Bỏ sót (FN):</b> Tuổi 20 sót <b>84%</b>; tiền vệ giữa chỉ đạt Recall <b>11,8%</b>; sót giải nhỏ (<code>D. Ovando +6,87</code> ở Chile).</li>
         </ul>
       </div>
-      <div class="card green" style="padding:14px 18px;">
-        <ul class="ppt-list" style="font-size:18px;">
-          <li><b>Kết luận:</b> Hữu ích để <b>lọc danh sách xem giò ban đầu</b>, không thay thế hoàn toàn scout trong game.</li>
+      <div class="card green" style="padding:12px 16px;">
+        <h3>Trả lời câu hỏi và Kết luận</h3>
+        <ul class="ppt-list" style="font-size:17px;">
+          <li><b>Có thể lọc tốt ở bước đầu:</b> Top 20 trúng <b>30%</b> (gấp gần 3 lần đoán ngẫu nhiên 10,3%).</li>
+          <li><b>Cách dùng:</b> Rút gọn 3.500 U21 xuống danh sách ngắn để gửi scout, tự kiểm tra thêm ở giải nhỏ và tiền vệ giữa.</li>
         </ul>
       </div>
     </div>
@@ -976,7 +950,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>16 / 42</span>
+      <span>15 / 41</span>
     </div>
     
 </section><section class="slide divider">
@@ -1009,7 +983,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>17 / 42</span>
+      <span>16 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1049,8 +1023,8 @@ section.slide.divider {
       </div>
     </div>
     <div class="col-3">
-      <div class="chart-box" style="padding:8px;">
-        <img src="assets/tactics_board.jpg" alt="Sa bàn chiến thuật pressing" style="max-height:220px;">
+      <div class="sticker">
+        <img src="assets/tactics_board.png" alt="Sa bàn chiến thuật pressing" style="max-height:220px;">
       </div>
     </div>
   </div>
@@ -1059,7 +1033,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>18 / 42</span>
+      <span>17 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1092,7 +1066,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>19 / 42</span>
+      <span>18 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1129,7 +1103,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>20 / 42</span>
+      <span>19 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1155,12 +1129,19 @@ section.slide.divider {
           <tr><td>I. Gheorghe (21t, OVR 67)</td><td>CAM · 20–24t · OVR 65</td><td>73,50</td><td>Hạng 1</td><td>Hạng 10</td></tr>
         </tbody>
       </table>
+      <div class="card green" style="padding:12px 16px;margin-top:12px;">
+        <h3>Trả lời câu hỏi và Kết luận cho người chơi</h3>
+        <ul class="ppt-list" style="font-size:16.5px;">
+          <li><b>Lọc được ứng viên bền vững ở từng hạng cân:</b> <b>75,1%</b> (586/780) giữ Top 3 khi đổi trọng số; tỷ lệ vế thủ <code>High</code> gần gấp đôi nhóm còn lại (<b>33,6%</b> vs 19,4%).</li>
+          <li><b>Gợi ý Career Mode:</b> Chọn người đứng Top 3 ở cả 2 công thức kèm lọc <code>work_rate</code> thủ <code>High</code> (như <code>F. Mendy</code>, <code>Portu</code>, <code>A. Bah</code>, <code>F. Valverde</code>).</li>
+        </ul>
+      </div>
     </div>
     <div class="col-4">
       <div class="meme-zone">
         <div class="polaroid tilt-r"><div class="tape"></div>
-          <img src="players/haaland.jpg" width="215" height="245" alt="Haaland">
-          <div class="cap">Khỏe + Nhanh = Khỏi bàn.</div>
+          <img src="players/valverde.jpg" width="285" height="215" style="object-position:center;" alt="Federico Valverde">
+          <div class="cap">F. Valverde (22t): Pressing 84,75</div>
         </div>
       </div>
     </div>
@@ -1170,7 +1151,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>21 / 42</span>
+      <span>20 / 41</span>
     </div>
     
 </section><section class="slide divider">
@@ -1185,9 +1166,8 @@ section.slide.divider {
     <div class="col-6">
       <div class="meme-zone">
         <div class="vs-row">
-          <div class="polaroid tilt-l"><div class="tape"></div>
-            <img src="players/alonso.jpg" width="180" height="225" alt="Marcos Alonso">
-            <div class="cap">Đội hình tiết kiệm</div>
+          <div class="sticker" style="width:220px;height:auto;">
+            <img src="assets/wage_balance.png" alt="Quỹ lương tiết kiệm" style="max-height:230px;">
           </div>
           <div class="vs-badge">VS</div>
           <div class="polaroid tilt-r"><div class="tape"></div>
@@ -1203,7 +1183,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>22 / 42</span>
+      <span>21 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1244,8 +1224,8 @@ section.slide.divider {
       </div>
     </div>
     <div class="col-3">
-      <div class="chart-box" style="padding:8px;">
-        <img src="assets/wage_balance.jpg" alt="Cân đối quỹ lương CLB" style="max-height:220px;">
+      <div class="sticker">
+        <img src="assets/wage_balance.png" alt="Cân đối quỹ lương CLB" style="max-height:220px;">
       </div>
     </div>
   </div>
@@ -1254,7 +1234,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>23 / 42</span>
+      <span>22 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1287,14 +1267,14 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>24 / 42</span>
+      <span>23 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">QUỸ LƯƠNG CLB · KẾT QUẢ & ĐỘ BỀN (D6)</span>
+    <span class="tag">QUỸ LƯƠNG CLB · KẾT QUẢ và ĐỘ BỀN (D6)</span>
     <h2>Lecce tốn 0,46x mức dự kiến; 34/55 CLB giữ vững nhóm tiết kiệm nhất</h2>
   </div>
 </div>
@@ -1324,25 +1304,25 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>25 / 42</span>
+      <span>24 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">QUỸ LƯƠNG CLB · ỨNG DỤNG & GIỚI HẠN</span>
+    <span class="tag">QUỸ LƯƠNG CLB · ỨNG DỤNG và GIỚI HẠN</span>
     <h2>Lưu ý khi chọn CLB ngân sách thấp trong Career Mode</h2>
   </div>
 </div>
 <div class="body">
   <div class="row">
     <div class="col-7">
-      <div class="card blue">
-        <h3>Ứng dụng thực tế</h3>
-        <ul class="ppt-list">
-          <li>Nhóm tỷ lệ <b>&lt; 0,7x</b> (như Lecce): bộ khung chính tốt, còn dư quỹ lương để bổ sung vị trí yếu.</li>
-          <li>Nhóm tỷ lệ <b>&gt; 2,0x</b> (như Celtic): cần thanh lý hợp đồng lương cao ngay mùa đầu.</li>
+      <div class="card green">
+        <h3>Trả lời câu hỏi và Kết luận cho người chơi</h3>
+        <ul class="ppt-list" style="font-size:18px;">
+          <li><b>Có sự chênh lệch lớn:</b> <b>34/55 CLB</b> giữ vững top 10% tiết kiệm nhất; điển hình như <b>Lecce (0,46x)</b> có bộ khung mạnh nhưng lương chưa tới một nửa mức dự kiến.</li>
+          <li><b>Gợi ý Career Mode:</b> Cầm CLB nhóm <code>&lt; 0,7x</code> sẽ dư ngân sách mua sao; nhóm <code>&gt; 2,0x</code> (như Celtic) cần thanh lý bớt hợp đồng lương cao.</li>
         </ul>
       </div>
       <div class="card orange">
@@ -1367,7 +1347,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>26 / 42</span>
+      <span>25 / 41</span>
     </div>
     
 </section><section class="slide divider">
@@ -1376,7 +1356,7 @@ section.slide.divider {
   <div class="row">
     <div class="col-6">
       <div class="badge-pill">CÂU 4 · TIÊU CHÍ D2, D3, D4, D5, D6</div>
-      <h1>Độ đa năng vị trí <span>& mức giảm Rating</span></h1>
+      <h1>Độ đa năng vị trí <span>và mức giảm Rating</span></h1>
       <p class="sub">Cầu thủ sân đá được bao nhiêu vai trò mà điểm năng lực giảm không quá 2 điểm?</p>
     </div>
     <div class="col-6">
@@ -1388,8 +1368,8 @@ section.slide.divider {
           </div>
           <div class="vs-badge">+</div>
           <div class="polaroid tilt-r"><div class="tape"></div>
-            <img src="players/alonso.jpg" width="165" height="230" alt="Marcos Alonso">
-            <div class="cap">Marcos Alonso: 10/10 vai trò</div>
+            <img src="players/alonso.jpg" width="180" height="230" alt="Marcos Alonso">
+            <div class="cap">Alonso: 10/10 vai trò</div>
           </div>
         </div>
       </div>
@@ -1400,7 +1380,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>27 / 42</span>
+      <span>26 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1430,8 +1410,8 @@ section.slide.divider {
       </div>
     </div>
     <div class="col-3">
-      <div class="chart-box" style="padding:8px;">
-        <img src="assets/tactics_board.jpg" alt="Đa năng trên sa bàn" style="max-height:170px;">
+      <div class="sticker">
+        <img src="assets/tactics_board.png" alt="Đa năng trên sa bàn" style="max-height:170px;">
       </div>
     </div>
   </div>
@@ -1440,7 +1420,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>28 / 42</span>
+      <span>27 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1473,14 +1453,14 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>29 / 42</span>
+      <span>28 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">ĐA NĂNG VỊ TRÍ · SO SÁNH THEO TUYẾN & ĐỘ BỀN</span>
+    <span class="tag">ĐA NĂNG VỊ TRÍ · SO SÁNH THEO TUYẾN và ĐỘ BỀN</span>
     <h2>Tiền vệ trung tâm đa năng gấp 2,6 lần trung vệ</h2>
   </div>
 </div>
@@ -1508,14 +1488,14 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>30 / 42</span>
+      <span>29 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">ĐA NĂNG VỊ TRÍ · THEO TUỔI, OVERALL & GIỚI HẠN</span>
+    <span class="tag">ĐA NĂNG VỊ TRÍ · THEO TUỔI, OVERALL và GIỚI HẠN</span>
     <h2>Độ đa năng theo nhóm tuổi, Overall và giới hạn dữ liệu</h2>
   </div>
 </div>
@@ -1527,10 +1507,11 @@ section.slide.divider {
       </div>
     </div>
     <div class="col-5">
-      <div class="card green">
-        <h3>Xu hướng chính (Khoảng tin cậy 95%)</h3>
-        <ul class="ppt-list">
-          <li>Nhóm tuổi sung sức (<b>23–30</b>) và <b>Overall trung bình–khá</b> có số vai trò đá được nhiều hơn nhẹ so với nhóm quá trẻ hoặc cầu thủ chuyên biệt đỉnh cao.</li>
+      <div class="card green" style="padding:12px 16px;">
+        <h3>Trả lời câu hỏi và Kết luận cho người chơi</h3>
+        <ul class="ppt-list" style="font-size:16.5px;">
+          <li><b>Trung vị 4/10 vai trò</b> (tụt &le; 2 điểm); <b>71,9%</b> đá được vai trò thứ 2 chỉ tụt tối đa 1 điểm. Tuyến giữa (<code>CM</code> 4,89) đa năng gấp <b>2,6 lần</b> <code>CB</code> (1,86).</li>
+          <li><b>Gợi ý Career Mode:</b> Nhóm <b>23–30 tuổi</b> đa năng nhất; muốn tiết kiệm 7 ghế dự bị nên ưu tiên <code>CM</code> hoặc mẫu 10/10 như <code>Marcos Alonso</code>, <code>A. Král</code>.</li>
         </ul>
       </div>
       <div class="card orange">
@@ -1546,7 +1527,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>31 / 42</span>
+      <span>30 / 41</span>
     </div>
     
 </section><section class="slide divider">
@@ -1579,14 +1560,14 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>32 / 42</span>
+      <span>31 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">CÂU 5 · DANH TIẾNG & LƯƠNG · QUY TRÌNH</span>
+    <span class="tag">CÂU 5 · DANH TIẾNG và LƯƠNG · QUY TRÌNH</span>
     <h2>Cầu thủ "có fame" có đòi lương cao hơn người cùng trình độ không?</h2>
   </div>
 </div>
@@ -1598,7 +1579,7 @@ section.slide.divider {
     <div class="arrow">&rarr;</div>
     <div class="flow-step"><b>3. Hồi quy log</b><span><code>log1p(wage_eur)</code> (R&sup2; = 0,908)</span></div>
     <div class="arrow">&rarr;</div>
-    <div class="flow-step" style="border-color:#16a34a;"><b>4. Kiểm tra độ bền</b><span>Bỏ sàn €500 &amp; thử đổi biến OVR</span></div>
+    <div class="flow-step" style="border-color:#16a34a;"><b>4. Kiểm tra độ bền</b><span>Bỏ sàn €500 và thử đổi biến OVR</span></div>
   </div>
   <div class="row">
     <div class="col-9">
@@ -1614,8 +1595,8 @@ section.slide.divider {
       </table>
     </div>
     <div class="col-3">
-      <div class="chart-box" style="padding:8px;">
-        <img src="assets/wage_balance.jpg" alt="Trả lương theo danh tiếng" style="max-height:190px;">
+      <div class="sticker">
+        <img src="assets/wage_balance.png" alt="Trả lương theo danh tiếng" style="max-height:190px;">
       </div>
     </div>
   </div>
@@ -1624,7 +1605,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>33 / 42</span>
+      <span>32 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1664,7 +1645,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>34 / 42</span>
+      <span>33 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1689,10 +1670,16 @@ section.slide.divider {
           <li>So các cầu thủ có cùng điểm <code>overall</code>: chênh lệch <b>+8%</b> (mức 2) và <b>+20%</b> (mức 3+), giữ nguyên khi bỏ nhóm lương €500.</li>
         </ul>
       </div>
-      <div class="card red">
+      <div class="card red" style="padding:11px 16px;">
         <h3>Cách 2 (Thử đổi): Dùng overall + overall&sup2;</h3>
-        <ul class="ppt-list" style="font-size:18px;">
-          <li>Đổi sang đường cong bậc hai làm hệ số <b>đổi dấu</b> vì đường cong này không bám sát nhóm OVR 80–90.</li>
+        <ul class="ppt-list" style="font-size:16.5px;">
+          <li>Đường cong bậc hai làm hệ số <b>đổi dấu</b> do không bám sát nhóm OVR 80–90.</li>
+        </ul>
+      </div>
+      <div class="card blue" style="padding:11px 16px;">
+        <h3>Trả lời câu hỏi và Kết luận</h3>
+        <ul class="ppt-list" style="font-size:16.5px;">
+          <li><b>Có "phụ phí thương hiệu":</b> Cùng OVR, tuổi, vị trí và giải đấu, Mức 2 cao hơn <b>+8%</b>, Mức 3+ cao hơn <b>+20%</b>. Muốn tiết kiệm lương nên chọn cầu thủ danh tiếng 1 sao cùng OVR.</li>
         </ul>
       </div>
     </div>
@@ -1702,7 +1689,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>35 / 42</span>
+      <span>34 / 41</span>
     </div>
     
 </section><section class="slide divider">
@@ -1735,14 +1722,14 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>36 / 42</span>
+      <span>35 / 41</span>
     </div>
     
 </section><section class="slide">
 
 <div class="topbar">
   <div class="topbar-left">
-    <span class="tag">CẦU THỦ NỘI VÀ NGOẠI · GHÉP VÙNG & TỶ LỆ NGOẠI BINH (D1, D3)</span>
+    <span class="tag">CẦU THỦ NỘI VÀ NGOẠI · GHÉP VÙNG và TỶ LỆ NGOẠI BINH (D1, D3)</span>
     <h2>Ghép 18.130 cầu thủ vào giải đấu và phân bố lương thô</h2>
   </div>
 </div>
@@ -1754,7 +1741,7 @@ section.slide.divider {
     <div class="arrow">&rarr;</div>
     <div class="flow-step"><b>3. Lọc giải đơn (D3)</b><span><b>18.130</b> người (gắn Nội/Ngoại)</span></div>
     <div class="arrow">&rarr;</div>
-    <div class="flow-step" style="border-color:#16a34a;"><b>4. Hồi quy & kiểm tra</b><span>So cầu thủ cùng điều kiện</span></div>
+    <div class="flow-step" style="border-color:#16a34a;"><b>4. Hồi quy và kiểm tra</b><span>So cầu thủ cùng điều kiện</span></div>
   </div>
   <div class="row">
     <div class="col-7">
@@ -1776,7 +1763,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>37 / 42</span>
+      <span>36 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1815,7 +1802,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>38 / 42</span>
+      <span>37 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1841,10 +1828,16 @@ section.slide.divider {
           <li>Tất cả đều nằm từ <b>&minus;0,4% đến +1,4%</b> và khoảng tin cậy 95% đều chứa 0.</li>
         </ul>
       </div>
-      <div class="card orange">
+      <div class="card green" style="padding:11px 16px;">
+        <h3>Trả lời câu hỏi và Kết luận</h3>
+        <ul class="ppt-list" style="font-size:16.5px;">
+          <li><b>Gần như KHÔNG chênh lệch:</b> Mức lệch thô +113,4% chỉ do CLB giàu mua ngoại binh OVR cao; so tương đương chỉ còn <b>+0,3%</b> (quanh 0%). Cứ tự tin mua ngoại binh, không lo bị hớ lương.</li>
+        </ul>
+      </div>
+      <div class="card orange" style="padding:10px 16px;">
         <h3>Giới hạn</h3>
-        <ul class="ppt-list" style="font-size:18px;">
-          <li>Kết quả gộp có thể che khác biệt nhỏ ở từng giải riêng lẻ và không phản ánh luật Homegrown ngoài đời.</li>
+        <ul class="ppt-list" style="font-size:15.5px;">
+          <li>Kết quả gộp có thể che khác biệt nhỏ ở từng giải và chưa xét luật Homegrown ngoài đời.</li>
         </ul>
       </div>
     </div>
@@ -1854,7 +1847,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>39 / 42</span>
+      <span>38 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1875,7 +1868,7 @@ section.slide.divider {
         <tbody>
           <tr><td><b>Chênh lệch thô</b></td><td>Rất lớn ở nhóm 3–5 sao</td><td><b>+113,4%</b> nghiêng về ngoại binh</td></tr>
           <tr><td><b>Nguyên nhân lệch</b></td><td>Sao nổi tiếng thường có OVR cao</td><td>CLB giàu gom ngoại binh OVR cao</td></tr>
-          <tr class="hi"><td><b>Sau điều chỉnh</b></td><td><b>+8%</b> (mức 2) & <b>+20%</b> (mức 3+)</td><td><b>+0,3%</b> [&minus;1,2%, +1,7%] (gần 0)</td></tr>
+          <tr class="hi"><td><b>Sau điều chỉnh</b></td><td><b>+8%</b> (mức 2) và <b>+20%</b> (mức 3+)</td><td><b>+0,3%</b> [&minus;1,2%, +1,7%] (gần 0)</td></tr>
           <tr><td><b>Ý nghĩa trong game</b></td><td>Có phụ phí tên tuổi</td><td>Không phân biệt quốc tịch</td></tr>
         </tbody>
       </table>
@@ -1894,7 +1887,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>40 / 42</span>
+      <span>39 / 41</span>
     </div>
     
 </section><section class="slide">
@@ -1902,7 +1895,7 @@ section.slide.divider {
 <div class="topbar">
   <div class="topbar-left">
     <span class="tag">TỔNG KẾT ĐỒ ÁN (MỤC 3.5)</span>
-    <h2>Kết luận chính & hướng phát triển</h2>
+    <h2>Kết luận chính và hướng phát triển</h2>
   </div>
 </div>
 <div class="body">
@@ -1912,7 +1905,7 @@ section.slide.divider {
         <h3>Bốn kết luận cốt lõi</h3>
         <ul class="ppt-list">
           <li><b>Sàng lọc U21 (ML):</b> Đạt Test AP <b>0,223–0,232</b> (gấp >2 lần ngẫu nhiên), Top 20 trúng <b>30%</b>; <code>league_name</code> ảnh hưởng mạnh nhất.</li>
-          <li><b>Pressing & Đa năng:</b> <b>75,1%</b> ứng viên Pressing trụ vững Top 3 khi đổi trọng số; <code>CM</code> đá tốt <b>4,89 vai trò</b> (so với 1,86 ở <code>CB</code>).</li>
+          <li><b>Pressing và Đa năng:</b> <b>75,1%</b> ứng viên Pressing trụ vững Top 3 khi đổi trọng số; <code>CM</code> đá tốt <b>4,89 vai trò</b> (so với 1,86 ở <code>CB</code>).</li>
           <li><b>Quỹ lương CLB:</b> <b>34/55 CLB</b> giữ vững top 10% tiết kiệm nhất (như Lecce <b>0,46x</b>).</li>
           <li><b>Tiền lương cầu thủ:</b> Danh tiếng cộng thêm <b>8–20%</b>, còn chênh lệch Nội/Ngoại về sát <b>0%</b> sau điều chỉnh.</li>
         </ul>
@@ -1937,7 +1930,7 @@ section.slide.divider {
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>41 / 42</span>
+      <span>40 / 41</span>
     </div>
     
 </section><section class="slide divider">
@@ -1945,20 +1938,20 @@ section.slide.divider {
 <div class="body" style="padding:32px 54px;">
   <div class="row">
     <div class="col-7">
-      <div class="badge-pill">Q&A · NGUỒN DỮ LIỆU & HÌNH ẢNH</div>
+      <div class="badge-pill">Q&A · NGUỒN DỮ LIỆU và HÌNH ẢNH</div>
       <h1 style="font-size:42px; margin:10px 0 16px;">Cảm ơn thầy và các bạn!</h1>
       <div class="card" style="background:rgba(255,255,255,0.95); color:#1e293b; padding:14px 18px;">
         <p style="font-size:13px; margin:0 0 8px;"><b>Dữ liệu:</b> Stefano Leone, <i>FIFA 22 Complete Player Dataset</i> (Kaggle, CC0). <b>Nguồn ảnh mở (Wikimedia Commons):</b></p>
         <ul style="columns:2; font-size:11.8px; line-height:1.4; margin:0; padding-left:18px;">
-          <li><b>Jude Bellingham:</b> Barcex (CC BY-SA 4.0)</li><li><b>Erling Haaland:</b> Jacek Stanislawek (CC BY-SA 4.0)</li><li><b>Kylian Mbappé:</b> Bryan Berlin (CC BY-SA 4.0)</li><li><b>N'Golo Kanté:</b> Brian Minkoff-London Pixels (CC BY-SA 4.0)</li><li><b>Harry Maguire:</b> Ardfern (CC BY-SA 4.0)</li><li><b>Antony:</b> Ardfern (CC BY-SA 4.0)</li><li><b>Eduardo Camavinga:</b> Plyd (CC BY-SA 4.0)</li><li><b>Marcos Alonso:</b> Brian Minkoff- London Pixels (CC BY-SA 4.0)</li><li><b>Zlatan Ibrahimović:</b> Original:  Ardfern
-Derivative work:  Danye (CC BY-SA 4.0)</li><li><b>Son Heung-min:</b> Ujishadow (CC BY-SA 4.0)</li><li><b>Jack Grealish:</b> Steffen Prößdorf (CC BY-SA 4.0)</li><li><b>Lionel Messi:</b> Hossein Zohrevand (CC BY 4.0)</li><li><b>Cristiano Ronaldo:</b> Анна Нэсси (CC BY-SA 3.0)</li>
+          <li><b>Jude Bellingham:</b> Barcex (CC BY-SA 4.0)</li><li><b>Erling Haaland:</b> Jacek Stanislawek (CC BY-SA 4.0)</li><li><b>Kylian Mbappé:</b> Bryan Berlin (CC BY-SA 4.0)</li><li><b>N'Golo Kanté:</b> Brian Minkoff-London Pixels (CC BY-SA 4.0)</li><li><b>Harry Maguire:</b> Ardfern (CC BY-SA 4.0)</li><li><b>Federico Valverde:</b> Real Madrid (CC BY 3.0)</li><li><b>Eduardo Camavinga:</b> Plyd (CC BY-SA 4.0)</li><li><b>Marcos Alonso:</b> @cfcunofficial (Chelsea Debs) London (CC BY-SA 4.0)</li><li><b>Zlatan Ibrahimović:</b> Original:  Ardfern
+Derivative work:  Danye (CC BY-SA 4.0)</li><li><b>Son Heung-min:</b> Ujishadow (CC BY-SA 4.0)</li><li><b>Jack Grealish:</b> Steffen Prößdorf (CC BY-SA 4.0)</li><li><b>Lionel Messi:</b> Bigmatbasket (CC BY-SA 4.0)</li><li><b>Cristiano Ronaldo:</b> Анна Нэсси (CC BY-SA 3.0)</li>
         </ul>
       </div>
     </div>
     <div class="col-5">
       <div class="meme-zone">
         <div class="polaroid tilt-r"><div class="tape"></div>
-          <img src="players/ibrahimovic.jpg" width="245" height="285" alt="Zlatan Ibrahimović">
+          <img src="players/ibrahimovic.jpg" width="190" height="295" alt="Zlatan Ibrahimović">
           <div class="cap" style="color:#0f172a;">Họp báo sau trận.</div>
         </div>
       </div>
@@ -1969,7 +1962,7 @@ Derivative work:  Danye (CC BY-SA 4.0)</li><li><b>Son Heung-min:</b> Ujishadow (
 
     <div class="footbar">
       <span>CSC17104 – Programming for Data Science · FIFA 22</span>
-      <span>42 / 42</span>
+      <span>41 / 41</span>
     </div>
     
 </section>
