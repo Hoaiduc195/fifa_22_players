@@ -44,6 +44,44 @@ def parse_position_rating(series: pd.Series) -> pd.DataFrame:
     return pd.DataFrame({"base": base, "modifier": modifier, "total": base + modifier})
 
 
+def flag_code(urls: pd.Series) -> pd.Series:
+    """Country code from a SoFIFA flag URL, e.g. '.../flags/gb-eng.png' -> 'gb-eng'."""
+    return urls.str.extract(r"flags/([^./]+)[.]png")[0]
+
+
+def fit_hc3(data: pd.DataFrame, term: str, controls: str):
+    """OLS `log_wage ~ term + controls` with HC3 robust standard errors."""
+    import statsmodels.formula.api as smf  # imported here so notebooks without statsmodels can still use utils
+
+    return smf.ols(f"log_wage ~ {term} + {controls}", data=data).fit(cov_type="HC3")
+
+
+def tidy(res, prefix: str, label: str) -> pd.DataFrame:
+    """Coefficients whose name starts with `prefix`, with 95% CI and wage gap % = exp(beta) - 1."""
+    ci = res.conf_int()
+    keep = [n for n in res.params.index if n.startswith(prefix)]
+    t = pd.DataFrame({"coef": res.params[keep], "ci_low": ci.loc[keep, 0],
+                      "ci_high": ci.loc[keep, 1], "p_value": res.pvalues[keep]})
+    for c in ("coef", "ci_low", "ci_high"):
+        t["pct_" + c.replace("coef", "diff")] = (np.exp(t[c]) - 1) * 100
+    t["n_obs"] = int(res.nobs)
+    t["spec"] = label
+    return t.reset_index(names="term")
+
+
+def forest(ax, table: pd.DataFrame, title: str, xlabel: str = "Chênh lệch lương điều chỉnh (%)") -> None:
+    """Forest plot: point estimate and 95% CI for each row of `table` (needs pct_diff, pct_ci_low, pct_ci_high, label)."""
+    y = np.arange(len(table))[::-1]
+    ax.errorbar(table["pct_diff"], y,
+                xerr=[table["pct_diff"] - table["pct_ci_low"], table["pct_ci_high"] - table["pct_diff"]],
+                fmt="o", capsize=3)
+    ax.axvline(0, color="grey", ls="--", lw=1)
+    ax.set_yticks(y)
+    ax.set_yticklabels(table["label"])
+    ax.set_xlabel(xlabel)
+    ax.set_title(title)
+
+
 def outlier_summary(df: pd.DataFrame, columns, z_threshold: float = 3.0) -> pd.DataFrame:
     """Flag outlier *candidates* by the IQR (1.5x) rule and by |z| > z_threshold.
 
