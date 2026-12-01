@@ -31,6 +31,16 @@ The project covers six research questions in FIFA 22 Career Mode. We look at U21
 * **Primary Key:** `sofifa_id` (unique player ID).
 * **Data Nature:** All attributes and finances (`value_eur`, `wage_eur`) are simulated in-game numbers designed for gameplay balance, not real-life match events or official contracts.
 
+### Existing Work & Related Public Notebooks
+Public exploratory notebooks exist for this dataset, including:
+* [Kaggle — FIFA 22 Complete Player Dataset (Code / Notebooks)](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset/code) — mostly descriptive EDA, top-player rankings, club/nationality counts, and simple overall/value regression.
+* [vikrampande7/FIFA22-DataAnalysis (GitHub)](https://github.com/vikrampande7/FIFA22-DataAnalysis) — descriptive visualizations of player ratings, positions, and club distributions.
+
+**How our work differs:** Instead of descriptive rankings or raw group averages, every question is framed around a concrete Career Mode managerial decision and enforces rigorous data science practices:
+1. **Confounder control:** Controlling for `overall`, `age`, `position`, and `league` (via fixed effects / stratified peer groups) rather than comparing raw averages that are heavily confounded by `overall`.
+2. **Leakage-free ML:** Defining U21 "hidden gems" via `potential` residuals above `age + overall` expectation, removing target-leaking columns (`potential`, `value_eur`, `wage_eur`, `international_reputation`, club/ID), and evaluating with Average Precision (AP) on a held-out test set.
+3. **Uncertainty & robustness checks:** Reporting 95% confidence intervals (HC3 robust standard errors / bootstrap), re-running models without €500 wage-floor leagues, and testing alternative formulas/thresholds.
+
 ---
 
 ## Research Questions
@@ -63,18 +73,31 @@ Implementation tasks and acceptance criteria are in [`docs/handoff/handoff_quest
 
 ---
 
+## Key Findings
+
+1. **U21 Hidden Gems (ML):** Using only current attributes (51 features, leakage-free pipeline), Random Forest achieves **AP = 0.223** (Logistic Regression **0.231**) on the held-out test set ($n = 700$), more than **2×** random guessing (AP = 0.103) and yielding **6/20** true hidden gems in the Top 20 shortlist (vs. ~2 by chance). It is useful for shortlisting candidates to scout, not for replacing manual review.
+2. **High-Intensity Pressing Profiles:** Full-backs and wing-backs (`RWB`, `RB`, `LWB`, `LB`) lead in pressing score (~70) while center-backs (`CB`) rank lowest (~62). Under an alternative formula reducing speed weight from 1/2 to 1/3, **75.1%** (586/780) of peer-group Top-3 players remain in the Top 3; budget-friendly standouts include players like Alexander Bah (RB, OVR 75, pressing 87.75, €8.5M).
+3. **Club Wage Efficiency:** A log-wage regression controlling for Top-11 average `overall`, squad size, and league achieves **$R^2 = 0.94$** (+18.7% wage bill per +1 Top-11 rating point). **34/55** most wage-efficient clubs hold across alternative specifications, led by **Lecce** (0.46× expected wage bill), Huddersfield, and Puebla, while **Celtic** spends the most relative to expectation (2.56×).
+4. **Positional Versatility:** Outfield players average **3.58** viable roles (within ≤ 2 rating points of their best role), while **18.2%** can only play 1 role. **CM** (4.89) and **CAM** (4.56) are the most versatile bench options, whereas **CB** is the least versatile (1.86) — rankings stay stable across ≤ 1, ≤ 2, and ≤ 3 thresholds.
+5. **International Reputation Wage Premium:** Raw wage gaps (+765% for tier 2; +2,064% for tier 3+ vs. tier 1) are heavily confounded by `overall`. After controlling for `age`, `C(overall)`, position, and league (HC3 SEs), the premium shrinks to **+8.1%** (tier 2) and **+20.2%** (tier 3+, 95% CI: +13.2% to +27.6%). Sensitivity checks without €500 wage-floor players remain positive (~+16%), though a worse-fitting quadratic `overall` specification flips the sign (−29.1%, $R^2$ 0.899 vs. 0.908).
+6. **Domestic vs. Foreign Player Wages:** A raw **+113.4%** foreign wage premium disappears once we control for league, age, position, and `overall`, dropping to **+0.3%** (95% CI: −1.2% to +1.7%, crossing zero across all 4 robustness checks). However, league-level effects vary markedly: **9/26** leagues show clear differences (e.g., foreign players earn **−25%** in Liga MX vs. **+24%** in the Scottish Premiership).
+
+---
+
 ## Project Structure
 
 ```text
 fifa_22_players/
-├── README.md                           # Project overview, team allocation, and reproduction guide
+├── README.md                           # Project overview, team allocation, key findings, and reproduction guide
 ├── environment.yml                     # Conda virtual environment configuration (min_ds-env)
 ├── LLM_USAGE.md                        # Academic integrity log for LLM/AI assistance
 ├── .gitignore                          # Excludes raw data and temporary build files
 ├── docs/
 │   ├── CSC17104_2026_Final_Project.pdf # Course syllabus and deliverable guidelines
 │   ├── questions.md                    # Research question notes, including initial proposals
-│   └── handoff/                        # Internal team handoffs and checklists
+│   ├── handoff/                        # Internal team handoffs and checklists
+│   ├── script/                         # Presentation scripts (script.md, script.pdf)
+│   └── slides/                         # Slide source and build (slides.html, slides.pdf)
 ├── data/
 │   ├── raw/                            # players_22.csv (downloaded locally, not committed)
 │   └── processed/                      # Intermediate data and lookup tables
@@ -88,7 +111,7 @@ fifa_22_players/
 │   ├── 04_pressing_profile.ipynb               # Player profiles for high-intensity pressing
 │   ├── 05_squad_wage_versatility.ipynb         # Squad wage efficiency and positional versatility
 │   └── 06_wage_reputation_nationality.ipynb    # International reputation and domestic/foreign wages
-└── slides.pdf                                  # Presentation slides (added for final submission)
+└── slides.pdf                                  # Final presentation slides (root copy per deliverable guidelines)
 ```
 
 ---
