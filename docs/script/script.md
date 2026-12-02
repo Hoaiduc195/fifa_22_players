@@ -41,13 +41,13 @@ Trước khi phân tích, tụi em kiểm tra chất lượng dữ liệu theo b
 
 Insight đầu tiên: thủ môn khác hẳn cầu thủ sân. Khi tìm ngoại lệ ở chỉ số thể lực, có 1.068 dòng bị đánh dấu thì 1.066 là thủ môn. Và 2.132 thủ môn cũng chính là những người thiếu sáu chỉ số thẻ như pace, tức 11,1% dữ liệu. Vậy ô thiếu không ngẫu nhiên, nó thiếu vì vai trò. Quyết định: tách thủ môn khỏi cầu thủ sân, ngoại lệ chỉ đánh dấu chứ không xóa.
 
-**Slide 6 · Insight 2: lương lệch mạnh và có lương sàn**
+**Slide 6 · Insight 2: lương lệch mạnh và bị giải đấu kéo xuống sàn**
 
 Insight thứ hai là lương. Lương trung bình 9.018 euro nhưng trung vị chỉ 3.000 euro, tức lệch phải rất mạnh. Có 11,9% cầu thủ nhận đúng mức sàn 500 euro, và 63,6% số người này dồn ở 15 giải, trong khi các giải đó chỉ có 9,2% cầu thủ. Nghĩa là mức lương phụ thuộc nhiều vào giải đấu. Quyết định: phân tích lương trên thang log, so trong cùng giải, và chạy lại khi bỏ nhóm lương sàn.
 
-**Slide 7 · Insight 3: overall chi phối mọi thứ**
+**Slide 7 · Insight 3: so thô dễ nhầm, phải so cùng overall**
 
-Insight thứ ba nhìn từ ma trận tương quan: overall đi cùng gần như mọi thứ. Tương quan với log lương là 0,78, với danh tiếng là 0,47. Bẫy đáng chú ý là tuổi: tương quan giữa tuổi và giá trị chỉ 0,04, tưởng như không liên quan. Nhưng nếu chỉ xét cầu thủ overall 70 đến 74 thì nhóm 16 đến 20 tuổi có giá trung vị gấp 12 lần nhóm từ 36 tuổi. Quyết định xuyên suốt cả bài: luôn so cầu thủ cùng overall, cùng tuổi, cùng giải trước khi kết luận.
+Insight thứ ba đi theo hai bước. Bước một, bên trái: overall đi cùng nhiều thứ. Tương quan với log lương là 0,78, với danh tiếng 0,47, và với tuổi 0,46. Nghĩa là nhóm nào giỏi hơn thì lương và danh tiếng cũng cao hơn, nên nếu so thô hai nhóm thì dễ bị lẫn trình độ vào. Bước hai, bên phải là một ví dụ: tuổi và giá trị. So thô thì tương quan chỉ 0,04, nhìn như không liên quan. Nhưng khi chỉ so cầu thủ cùng overall 70 đến 74 thì giá trị trung vị giảm dần: 4,5 triệu euro ở nhóm 16 đến 20 tuổi, 2,1 triệu ở nhóm 27 đến 30, và chỉ 375 nghìn ở nhóm từ 36 tuổi. Lý do con số thô gần 0 là người lớn tuổi thường có overall cao hơn, như bước một cho thấy, nên khi gộp chung hai chiều bù nhau. Quyết định xuyên suốt cả bài: so cầu thủ cùng overall, cùng tuổi, cùng giải trước khi kết luận.
 
 **Slide 8 · Sáu quyết định của HLV thành sáu câu hỏi**
 
@@ -61,7 +61,7 @@ Chủ tịch bảo mua Bellingham đi. HLV trả lời: em tìm người sẽ gi
 
 **Slide 10 · Chuẩn bị: định nghĩa “ngọc” không nhìn trộm đáp án**
 
-Lọc U21 được 3.500 cầu thủ, chia ngay 2.800 cho tập dev và 700 cho tập test. Trên phần train, em fit hồi quy potential theo tuổi và overall để có mức kỳ vọng, rồi gọi 10% người vượt kỳ vọng nhiều nhất là “ngọc”; chỉ học từ phần train để tránh rò rỉ dữ liệu. Mô hình dùng 51 đặc trưng hiện tại trong Pipeline, loại các cột có thể lộ đáp án như potential, giá trị, lương, danh tiếng.
+Lọc U21 được 3.500 cầu thủ, chia ngay 2.800 cho tập dev và 700 cho tập test. Trên phần train, em fit hồi quy potential theo tuổi và overall để có mức kỳ vọng, rồi gọi 10% người vượt kỳ vọng nhiều nhất là “ngọc”; chỉ học từ phần train để tránh rò rỉ dữ liệu. Mô hình dùng 51 đặc trưng hiện tại trong Pipeline, loại các cột có thể lộ đáp án như potential, giá trị, lương, danh tiếng, cùng ID và CLB.
 
 **Slide 11 · Kết quả**
 
@@ -69,7 +69,7 @@ Vì ngọc chỉ chiếm khoảng 10%, đoán “không phải ngọc” cho t�
 
 **Slide 12 · Chốt câu 1**
 
-Trả lời câu 1: có thể, nhưng mô hình chỉ giúp rút gọn danh sách cần xem, chưa thay được việc tự đánh giá. AP gấp khoảng 2,2 lần ngẫu nhiên, nhưng chỉ hơn baseline dùng tuổi và overall một chút, 0,223 so với 0,187. Nên xem trước 20 đến 50 cầu thủ mô hình xếp đầu rồi tự đánh giá. Hạn chế: mô hình hay chọn nhầm cầu thủ dự bị ở Premier League, bỏ sót giải nhỏ, và dựa nhiều vào giải đấu.
+Trả lời câu 1: có thể, nhưng mô hình chỉ giúp rút gọn danh sách cần xem, chưa thay được việc tự đánh giá. AP gấp khoảng 2,2 lần ngẫu nhiên, nhưng chỉ hơn baseline dùng tuổi và overall một chút, 0,223 so với 0,187. Nên xem trước 20 đến 50 cầu thủ mô hình xếp đầu rồi tự đánh giá. Hạn chế: mô hình hay chọn nhầm cầu thủ dự bị ở Premier League, bỏ sót giải nhỏ, và dựa vào giải đấu nhiều hơn năng lực riêng.
 
 ## Câu 2: Tuyển máy chạy pressing (Đức)
 
@@ -83,7 +83,7 @@ Theo vị trí, hậu vệ biên và hậu vệ chạy cánh dẫn đầu, kho�
 
 **Slide 15 · Kiểm tra và chốt**
 
-Vì hai chỉ số tốc độ trùng nhau khá nhiều, tụi em thử công thức phụ để tốc độ chỉ còn một phần ba trọng số. Kết quả: 75,1%, tức 586 trên 780 người top 3 vẫn ở top 3. Thêm nữa, 33,6% người top 3 có work rate phòng ngự High, so với 19,4% ở nhóm còn lại. Chốt: lọc được ứng viên trong từng nhóm, nên chọn người top 3 ở cả hai công thức. Cẩn thận vì đây là chỉ số tĩnh, không đo pressing trong trận thật. Em xin chuyển cho Tuấn.
+Vì hai chỉ số tốc độ trùng nhau khá nhiều, tụi em thử công thức phụ: thể lực, quyết liệt và tốc độ gộp chung, chia 3, để tốc độ chỉ còn một phần ba trọng số. Kết quả: 75,1%, tức 586 trên 780 người top 3 vẫn ở top 3, và thứ hạng trong nhóm chỉ lệch trung vị 4 bậc. Thêm nữa, 33,6% người top 3 có work rate phòng ngự High, so với 19,4% ở nhóm còn lại. Chốt: lọc được ứng viên trong từng nhóm, nên chọn người top 3 ở cả hai công thức. Cẩn thận vì đây là chỉ số tĩnh, không đo pressing trong trận thật. Em xin chuyển cho Tuấn.
 
 ## Câu 3: CLB nào xài tiền khéo (Tuấn)
 
@@ -97,7 +97,7 @@ Tụi em hồi quy log quỹ lương theo chất lượng top 11, quân số và
 
 **Slide 18 · Kiểm tra và chốt**
 
-Tụi em đổi cách đo hai lần: tính chất lượng bằng trung bình cả đội, và dùng mọi giải có từ 5 CLB. Hệ số chất lượng vẫn quanh 18 đến 22%. Nhóm chi gọn thì giữ được 62% khi đổi sang trung bình cả đội và 91% khi dùng mọi giải. Chốt: 34 trên 55 CLB chi gọn trụ được ở mọi cách đo, dẫn đầu là Lecce, Huddersfield và Puebla. Cẩn thận: độ nhiễu khoảng −22% đến +28%, nên thứ hạng từng CLB chỉ là ước lượng thô.
+Tụi em đổi cách đo hai lần: tính chất lượng bằng trung bình cả đội, và dùng mọi giải có từ 5 CLB. Mỗi điểm chất lượng vẫn đi kèm quỹ lương cao hơn từ 17,8% đến 21,6%. Nhóm chi gọn thì giữ được 62% khi đổi sang trung bình cả đội và 91% khi dùng mọi giải. Chốt: 34 trên 55 CLB chi gọn trụ được ở mọi cách đo, dẫn đầu là Lecce, Huddersfield và Puebla. Cẩn thận: độ nhiễu khoảng −22% đến +28%, nên thứ hạng từng CLB chỉ là ước lượng thô.
 
 ## Câu 4: Ghế dự bị có hạn (Tuấn)
 
@@ -117,7 +117,7 @@ Tụi em đổi ngưỡng từ 2 điểm sang 1 và 3 điểm. Ngưỡng nào th
 
 **Slide 22 · Câu hỏi và tiền xử lý**
 
-Câu 5. Người đại diện nói thân chủ tôi nổi tiếng nên lương phải cao hơn. Câu hỏi: cùng tuổi, vị trí, giải và overall, danh tiếng cao có lương cao hơn không? Cái bẫy là nhóm danh tiếng từ mức 3 có lương trung vị 73.000 euro so với 2.000 euro, nhưng overall cũng là 82 so với 65. Tiền xử lý: bỏ 61 người không lương, gộp mức 3 đến 5 vì mức 5 chỉ có 8 người, lương lấy log, rồi hồi quy giữ cố định tuổi, overall, vị trí và giải.
+Câu 5. Người đại diện nói thân chủ tôi nổi tiếng nên lương phải cao hơn. Câu hỏi: cùng tuổi, vị trí, giải và overall, danh tiếng cao có lương cao hơn không? Cái bẫy là nhóm danh tiếng từ mức 3 có lương trung vị 73.000 euro so với 2.000 euro, nhưng overall cũng là 82 so với 65. Tiền xử lý: bỏ 61 người không lương, gộp mức 3 đến 5 vì mức 5 chỉ có 8 người, và việc gộp này được quyết định trước khi xem kết quả; lương lấy log, rồi hồi quy giữ cố định tuổi, overall, vị trí và giải, với sai số chuẩn HC3.
 
 **Slide 23 · Kết quả**
 
@@ -145,7 +145,7 @@ Nhưng con số gộp che đi khác biệt giữa các giải. Xét 26 giải c�
 
 **Slide 28 · Cẩm nang HLV ví mỏng và giới hạn**
 
-Tóm lại thành một cẩm nang. Tìm ngọc U21: dùng mô hình lọc rồi tự xem. Pressing: chọn người top 3 ở cả hai công thức. CLB lương nhẹ: Lecce, Huddersfield. Dự bị linh hoạt: ưu tiên CM, CAM. Ký ngôi sao: trả thêm có chừng mực, 8 đến 20%. Ký ngoại binh: xét theo từng giải. Về giới hạn: số liệu do game gán, chỉ một mùa, tụi em chỉ tìm ra liên hệ chứ không phải nhân quả, và mô hình ML còn yếu. Hướng tiếp là ghép dữ liệu FIFA 15 đến 22 để kiểm tra “ngọc” có thật sự lên trình không. Em xin chuyển cho Đức.
+Tóm lại thành một cẩm nang. Tìm ngọc U21: dùng mô hình lọc rồi tự xem. Pressing: chọn người top 3 ở cả hai công thức. CLB lương nhẹ: Lecce, Huddersfield. Dự bị linh hoạt: ưu tiên CM, CAM. Ký ngôi sao: trả thêm có chừng mực, 8 đến 20%. Ký ngoại binh: xét theo từng giải. Về giới hạn: số liệu do game gán, chỉ một mùa, tụi em chỉ thấy các yếu tố đi kèm nhau, chưa biết vì sao, và mô hình ML còn yếu. Hướng tiếp là ghép dữ liệu FIFA 15 đến 22 để kiểm tra “ngọc” có thật sự lên trình không. Em xin chuyển cho Đức.
 
 ## Kết thúc (Đức)
 
