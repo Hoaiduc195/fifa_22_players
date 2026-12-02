@@ -15,11 +15,11 @@ The project covers six research questions in FIFA 22 Career Mode. We look at U21
 
 ## Team & Work Allocation
 
-| Student ID | Full Name | Member | Assigned Questions |
-|:---:|---|:---:|---|
-| **24120040** | **Dương Hoài Đức** | Thành viên A | Predicting high-potential U21 wonderkids<br>Profiling players for high-intensity pressing tactics |
-| **24120237** | **Nguyễn Đình Tuấn** | Thành viên B | Squad quality vs. wage bill efficiency<br>Positional versatility across tactical roles |
-| **24120230** | **Dương Danh Toàn** | Thành viên C | Domestic vs. foreign player wages<br>International reputation and wages |
+| Student ID | Full Name | Assigned Questions |
+|:---:|---|---|
+| **24120040** | **Dương Hoài Đức** | Predicting high-potential U21 wonderkids<br>Profiling players for high-intensity pressing tactics |
+| **24120237** | **Nguyễn Đình Tuấn** | Squad quality vs. wage bill efficiency<br>Positional versatility across tactical roles |
+| **24120230** | **Dương Danh Toàn** | Domestic vs. foreign player wages<br>International reputation and wages |
 
 ---
 
@@ -126,7 +126,6 @@ Create and activate the course Conda environment:
 conda env create -f environment.yml
 conda activate min_ds-env
 ```
-*(If you already have `min_ds-env` installed from previous course labs, simply run `conda activate min_ds-env`).*
 
 ### 2. Prepare the Raw Data
 Download `players_22.csv` from [Kaggle](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset) and place it under the raw data folder:
