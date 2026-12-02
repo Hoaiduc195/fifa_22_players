@@ -117,11 +117,11 @@ Tụi em đổi ngưỡng từ 2 điểm sang 1 và 3 điểm. Ngưỡng nào th
 
 **Slide 22 · Câu hỏi và tiền xử lý**
 
-Câu 5. Người đại diện nói thân chủ tôi nổi tiếng nên lương phải cao hơn. Câu hỏi: cùng tuổi, vị trí, giải và overall, danh tiếng cao có lương cao hơn không? Cái bẫy là nhóm danh tiếng từ mức 3 có lương trung vị 73.000 euro so với 2.000 euro, nhưng overall cũng là 82 so với 65. Tiền xử lý: bỏ 61 người không lương, gộp mức 3 đến 5 vì mức 5 chỉ có 8 người, và việc gộp này được quyết định trước khi xem kết quả; lương lấy log, rồi hồi quy giữ cố định tuổi, overall, vị trí và giải, với sai số chuẩn HC3.
+Câu 5. Người đại diện nói thân chủ tôi nổi tiếng nên lương phải cao hơn. Câu hỏi: cùng tuổi, vị trí, giải và overall, danh tiếng cao có lương cao hơn không? Cái bẫy là nhóm danh tiếng từ mức 3 có lương trung vị 73.000 euro so với 2.000 euro, nhưng overall cũng là 82 so với 65. Tiền xử lý: bỏ 61 người không lương, gộp mức 3 đến 5 vì mức 5 chỉ có 8 người, và việc gộp này được quyết định trước khi xem kết quả; lương lấy log, rồi hồi quy OLS giữ cố định tuổi, overall, vị trí và giải, với sai số chuẩn HC3.
 
 **Slide 23 · Kết quả**
 
-So thô, danh tiếng mức 2 có lương cao hơn mức 1 tới 765%, nhóm từ mức 3 cao hơn 2.064%. Khi so đúng người cùng overall, cùng tuổi, vị trí, giải, con số xẹp còn 8,1% và 20,2%, khoảng tin cậy 95% của nhóm từ mức 3 là từ 13,2% đến 27,6%. Nghĩa là phần lớn chênh lệch thô đến từ việc người nổi tiếng vốn có overall cao hơn.
+Cách làm là hồi quy tuyến tính OLS, như dòng công thức trên slide: biến cần giải thích là log của 1 cộng lương; biến quan tâm là nhóm danh tiếng; các biến kiểm soát là tuổi, tuổi bình phương, overall dạng phân loại tức mỗi mức overall một biến giả, vị trí và giải; sai số chuẩn HC3. Hệ số của mỗi nhóm danh tiếng đổi ra phần trăm bằng e mũ hệ số trừ 1. So thô, danh tiếng mức 2 có lương cao hơn mức 1 tới 765%, nhóm từ mức 3 cao hơn 2.064%. Khi so đúng người cùng overall, cùng tuổi, vị trí, giải, con số xẹp còn 8,1% và 20,2%, khoảng tin cậy 95% của nhóm từ mức 3 là từ 13,2% đến 27,6%. Nghĩa là phần lớn chênh lệch thô đến từ việc người nổi tiếng vốn có overall cao hơn.
 
 **Slide 24 · Kiểm tra và chốt**
 
@@ -135,7 +135,7 @@ Câu 6. Chủ tịch hỏi ngoại binh có đòi lương gấp đôi không. C�
 
 **Slide 26 · Kết quả**
 
-So thô, ngoại binh có lương cao hơn 113,4%, đúng là gần gấp đôi. Nhưng khi so cùng giải, tuổi, vị trí, overall thì chỉ còn 0,3%, khoảng tin cậy từ −1,2% đến +1,7%. Chênh lệch thô chủ yếu do ngoại binh có overall cao hơn. Biểu đồ bên phải là bốn cách kiểm tra, và khoảng tin cậy của cả bốn đều cắt qua 0.
+Cách làm giống câu 5: hồi quy OLS log của 1 cộng lương theo biến ngoại binh, kiểm soát tuổi, tuổi bình phương, overall dạng phân loại, vị trí và giải, sai số chuẩn HC3. So thô, ngoại binh có lương cao hơn 113,4%, đúng là gần gấp đôi. Nhưng khi so cùng giải, tuổi, vị trí, overall thì chỉ còn 0,3%, khoảng tin cậy từ −1,2% đến +1,7%. Chênh lệch thô chủ yếu do ngoại binh có overall cao hơn. Biểu đồ bên phải là bốn cách kiểm tra, và khoảng tin cậy của cả bốn đều cắt qua 0.
 
 **Slide 27 · Từng giải và chốt**
 
